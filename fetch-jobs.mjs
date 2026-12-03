@@ -11,8 +11,16 @@ const DEADLINE=Date.now()+60000*+(process.env.FETCH_MINUTES||34),WD_CAP=+(proces
 export const FAMS=["eng","product","data","design","growth","sales","ops","other"];
 const uniq=a=>[...new Set(a.filter(t=>t&&/^[\w.-]+$/.test(t)))];
 
-async function getJSON(url,opt={},ms=25000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
-  try{const r=await fetch(url,{...opt,headers:{...UA,...(opt.headers||{})},signal:c.signal});if(!r.ok)return null;return await r.json()}catch{return null}finally{clearTimeout(t)}}
+// responses per job site, logged at the end so a site that starts blocking us shows up in the run log
+const RESP={};const siteOf=u=>{const h=String(u).split("/")[2]||"";return /myworkdayjobs/.test(h)?"workday":/greenhouse/.test(h)?"greenhouse":/lever\.co/.test(h)?"lever":/ashbyhq/.test(h)?"ashby":/smartrecruiters/.test(h)?"smartrecruiters":/hcmRestApi/.test(u)||/oraclecloud/.test(h)?"oracle":"other"};
+const tick=(u,k)=>{const s=siteOf(u),t=RESP[s]=RESP[s]||{};t[k]=(t[k]||0)+1};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// one call, retried when the site says slow down (429) or has a hiccup (5xx, timeout), with a growing pause
+async function getJSON(url,opt={},ms=25000){for(let k=0;k<3;k++){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{...opt,headers:{...UA,...(opt.headers||{})},signal:c.signal});tick(url,r.status);
+    if(r.status===429||r.status>=500){if(k<2&&Date.now()<DEADLINE){await nap((k+1)*(r.status===429?5000:2000));continue}return null}
+    if(!r.ok)return null;return await r.json()}
+  catch(e){tick(url,e&&e.name==="AbortError"?"timeout":"error");if(k<1&&Date.now()<DEADLINE){await nap(1500);continue}return null}finally{clearTimeout(t)}}return null}
 async function pool(items,n,fn,dl=DEADLINE){const out=[];let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length&&Date.now()<dl){const k=i++;try{out[k]=await fn(items[k])}catch{out[k]=null}}}));return out}
 
 /* ---------- text helpers ---------- */
@@ -299,9 +307,24 @@ async function main(){const t0=Date.now();const today=Math.round(t0/864e5);
    const sitesAll=async()=>{const by={};raw.filter(r=>r.det&&need(r)).forEach(r=>{const k=r.det.k+(r.det.u.split("/")[2]);(by[k]=by[k]||[]).push(r)});
      const st=await Promise.all(Object.entries(by).map(async([k,L])=>{let n=0;await pool(first(L),3,async r=>{await one(r);if(minYears(r.txt||"")>0)n++;await wait(250);return[]},dl);return k+" "+n+"/"+L.length}));return st.join(", ")};
    const res=await Promise.all([workdayAll(),smartAll(),oracleAll(),sitesAll()].map(p=>p.catch(e=>"failed: "+e.message)));
-   console.log("::notice title=Full postings::"+res.join(", "));console.log("::notice title=Site responses::"+JSON.stringify(tally))}const out=pack(raw);out.yv=YV;
+   console.log("::notice title=Full postings::"+res.join(", "));console.log("::notice title=Site responses::"+JSON.stringify(tally))}let out=pack(raw);out.yv=YV;
   const prev=readJSON(OUT+"/index.json");
-  if(out.rows.length<500||(prev&&prev.rows&&out.rows.length<prev.rows.length*0.2)){console.log("Too few jobs fetched ("+out.rows.length+"), keeping the last good files.");process.exitCode=0;return}
+  console.log("::notice title=Board responses::"+JSON.stringify(RESP));
+  {const by={},okBy={};tasks.forEach(k=>{const t=k.slice(0,2);by[t]=(by[t]||0)+1});Object.keys(ok).forEach(k=>{const t=k.slice(0,2);okBy[t]=(okBy[t]||0)+1});
+   console.log("::notice title=Boards that worked::"+Object.keys(by).map(t=>`${t} ${okBy[t]||0}/${by[t]}`).join(", "))}
+  // a site that blocks us for one run shouldn't wipe its jobs off Crossway: bring back the last good rows of any company that has
+  // no jobs this run, for at most 3 days, so roles that really closed still drop off soon
+  let carried=0;const carry={};
+  if(prev&&prev.rows&&prev.cos){const have=new Set(raw.filter(r=>r&&r.co&&!r.src).map(r=>String(r.co).trim()));const pc=prev.carry||{};const ps=prev.skills||[];const shards={};
+    const descOf=i=>{if(!prev.ver||!prev.shard)return"";const n=Math.floor(i/prev.shard);if(!(n in shards))shards[n]=readJSON(`${OUT}/s/${prev.ver}/d${n}.json`)||[];return shards[n][i%prev.shard]||""};
+    const back=[];prev.rows.forEach((x,i)=>{const co=prev.cos[x[0]];if(!co||have.has(co)||(x[11]||0)!==0)return;const since=pc[co]!=null?pc[co]:today;if(today-since>3)return;
+      const url=Array.isArray(x[7])?prev.pres[x[7][0]]+x[7][1]:x[7];carry[co]=since;
+      back.push({co,t:x[1],loc:prev.locs[x[2]]||"",url,at:x[6]?new Date(x[6]*864e5).toISOString():null,pay:x[8]||null,yp:x[10],skp:(x[9]||[]).map(k=>SK.indexOf(ps[k])).filter(k=>k>=0),
+        wp:["remote","hybrid","onsite"][x[5]]||"",lvl:x[4]===0?"internship":x[4]===1?"entry_level":undefined,txt:descOf(i)})});
+    if(back.length){const n0=raw.length;raw.push(...back);const o2=pack(raw);o2.yv=YV;carried=o2.rows.length-out.rows.length;out=o2;
+      console.log(`::notice title=Kept from last run::${back.length} roles from ${Object.keys(carry).length} companies whose site didn't answer (${carried} made the board)`)}}
+  out.carry=carry;
+  if(out.rows.length<500||(prev&&prev.rows&&out.rows.length<prev.rows.length*0.6)){console.log("Too few jobs fetched ("+out.rows.length+" vs "+(prev&&prev.rows?prev.rows.length:0)+" last run), keeping the last good files.");process.exitCode=0;return}
   const nb={};for(const [k,v] of Object.entries(cache))if(today-(v.d||0)<=21)nb[k]=v;for(const k of Object.keys(ok))nb[k]={d:today,n:cand.get(k)||""};
   mkdirSync(OUT,{recursive:true});await resolveDomains(out,today);
   // descriptions go in a fresh versioned folder; the previous one stays so open tabs keep working
