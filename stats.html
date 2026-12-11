@@ -128,6 +128,7 @@ th{position:sticky;top:0;background:var(--card);font-weight:600;color:var(--ink2
 
 h2.sec{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:34px 0 14px}
 .tot+.kpis{margin-top:12px}
+.utbl{overflow-x:auto;margin-top:6px}.utbl table{width:100%;border-collapse:collapse;font-size:13.5px}.utbl th{text-align:left!important;font-weight:600;font-size:12px;opacity:.6;padding:8px 10px;border-bottom:1px solid var(--line,rgba(127,127,127,.2));white-space:nowrap}.utbl td{text-align:left!important;padding:10px;border-bottom:1px solid var(--line,rgba(127,127,127,.12));white-space:nowrap}.utbl td small{opacity:.55;margin-left:4px}.utbl a{color:inherit}.utbl tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
@@ -215,12 +216,21 @@ function jobsSection(){const J=JOBS,L=LIVEJ;
    ${L?`<div class="grid2"><section class="card"><div class="ch"><div><h2>Live jobs by role type</h2><p>From today's refresh</p></div></div>${hbars(Object.entries(L.fam).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({label:FAMN[k]||k,n:v})))}</section>
      <section class="card"><div class="ch"><div><h2>Latest apply clicks</h2><p>Most recent first</p></div></div><div class="feed">${(J.latest||[]).map(x=>`<div class="fe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON.job}</svg></span><span class="t"><b>${esc(x.t)}</b> at ${esc(x.co)}${x.m!=null?` · ${x.m}% match`:""}</span><small>${ago(x.at)}</small></div>`).join("")||`<div class="empty">No apply clicks yet.</div>`}</div></section></div>`:""}`}
 
+let USERS=null;
+function usersSection(){
+  if(!USERS)return"";
+  const d=v=>v?new Date(v).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"Never";
+  return`<h2 class="sec">People</h2><section class="card"><div class="ch"><div><h2>Everyone who joined</h2><p>${fmt(USERS.length)} accounts, newest first</p></div></div>
+  <div class="utbl"><table><thead><tr><th>Name</th><th>Email</th><th>Type</th><th>Sign in</th><th>Joined</th><th>Last seen</th></tr></thead><tbody>
+  ${USERS.map(u=>`<tr><td><b>${esc(u.name||"No name")}</b></td><td><a href="mailto:${esc(u.email||"")}">${esc(u.email||"")}</a></td><td>${u.role==="company"?"Company":u.role==="seeker"?"Job seeker":"Not set"}</td><td>${esc((u.provider||"email").replace(/^./,c=>c.toUpperCase()))}</td><td title="${esc(u.at)}">${d(u.at)} <small>${ago(u.at)}</small></td><td>${u.last?ago(u.last):"Never"}</td></tr>`).join("")||`<tr><td colspan="6"><div class="empty">No accounts yet.</div></td></tr>`}
+  </tbody></table></div></section>`;
+}
 /* ---------- loading ---------- */
 async function load(){
   const rb=$("#reload");rb.classList.add("spin");
   try{
-    if(PREVIEW){DATA=demo(days);JOBS=demoJobs(days);LIVEJ={total:21384,cos:612,updated:new Date().toISOString(),fam:{eng:7210,product:1840,data:2310,design:690,growth:1520,sales:3110,ops:3904,other:800},lvl:{intern:410,entry:2980,mid:11240,senior:6754},remote:5120}}
-    else{const[st,js,lv]=await Promise.all([sb.rpc("jx_admin_stats",{p_days:days}),sb.rpc("jx_admin_job_stats",{p_days:days}),liveJobs()]);if(st.error)throw st.error;DATA=st.data;JOBS=js.error?{err:js.error.message}:js.data;LIVEJ=lv}
+    if(PREVIEW){DATA=demo(days);JOBS=demoJobs(days);USERS=[{name:"Uma Kumari",email:"uma@example.com",provider:"google",role:"seeker",at:new Date(Date.now()-8*864e5).toISOString(),last:new Date(Date.now()-8*864e5).toISOString()},{name:"",email:"someone@example.com",provider:"email",role:"company",at:new Date(Date.now()-20*864e5).toISOString(),last:new Date(Date.now()-2*864e5).toISOString()}];LIVEJ={total:21384,cos:612,updated:new Date().toISOString(),fam:{eng:7210,product:1840,data:2310,design:690,growth:1520,sales:3110,ops:3904,other:800},lvl:{intern:410,entry:2980,mid:11240,senior:6754},remote:5120}}
+    else{const[st,js,lv,us]=await Promise.all([sb.rpc("jx_admin_stats",{p_days:days}),sb.rpc("jx_admin_job_stats",{p_days:days}),liveJobs(),sb.rpc("jx_admin_users",{p_limit:500})]);if(st.error)throw st.error;USERS=us.error?null:us.data;DATA=st.data;JOBS=js.error?{err:js.error.message}:js.data;LIVEJ=lv}
     render();
   }catch(e){
     if(/not allowed/i.test(e.message||""))gate("notadmin");else $("#app").innerHTML=`<main><div class="card"><div class="empty">Couldn't load stats: ${esc(e.message||e)}. If you just added this page, run supabase-junction-stats.sql in Supabase first.</div></div></main>`;
@@ -313,6 +323,7 @@ function render(){
      <section class="card"><div class="ch"><div><h2>Latest</h2><p>New people, roles and hires</p></div></div>
        <div class="feed">${(D.latest||[]).map(x=>`<div class="fe"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[x.kind]||ICON.job}</svg></span><span class="t">${{seeker:"New job seeker ",company:"New company ",job:"New role: ",hire:""}[x.kind]||""}<b>${esc(x.label)}</b></span><small>${ago(x.at)}</small></div>`).join("")||`<div class="empty">Nothing yet.</div>`}</div></section>
    </div>
+     ${usersSection()}
      ${jobsSection()}
   </main>`;
   drawCharts();
