@@ -3961,6 +3961,8 @@ function pgMark(k){const s=pgSolved();s.add(k);try{localStorage.setItem("cw_pg_s
 
 function pgState(){const A=S.ar;if(A.pg)return A.pg;let d={};try{d=JSON.parse(localStorage.getItem("cw_pg")||"{}")||{}}catch(_){}
   return A.pg={lang:["sql","py","js"].includes(d.lang)?d.lang:"sql",ds:PG_DSBY[d.ds]?d.ds:(d.ds===""?"":"shelter"),pi:Number.isInteger(d.pi)?d.pi:0,setup:d.setup!=null?d.setup:PG_EX.sql.setup,code:{sql:PG_EX.sql.code,py:PG_EX.py,js:PG_EX.js,...(d.code||{})},pcode:d.pcode||{},files:d.files||{},tries:{}}}
+window.addEventListener("pagehide",()=>{if(typeof pgSaveT!=="undefined"&&pgSaveT){clearTimeout(pgSaveT);pgSaveT=null;pgSaveNow()}});
+function pgSaveNow(){const P=S.ar&&S.ar.pg;if(!P)return;const ed=document.getElementById("pgEd");if(ed)pgPut(P,ed.value);const se=document.getElementById("pgSet");if(se)P.setup=se.value;const big=Object.values(P.files).reduce((a,t)=>a+t.length,0)>1.5e6;try{localStorage.setItem("cw_pg",JSON.stringify({lang:P.lang,ds:P.ds,pi:P.pi,setup:P.setup,code:P.code,pcode:P.pcode,files:big?{}:P.files}))}catch(_){}}
 let pgSaveT=null;function pgSave(){clearTimeout(pgSaveT);pgSaveT=setTimeout(()=>{const P=S.ar.pg;if(!P)return;const big=Object.values(P.files).reduce((a,t)=>a+t.length,0)>1.5e6;
   try{localStorage.setItem("cw_pg",JSON.stringify({lang:P.lang,ds:P.ds,pi:P.pi,setup:P.setup,code:P.code,pcode:P.pcode,files:big?{}:P.files}))}catch(_){}},300)}
 function pgProb(P){return P.ds&&P.pi!=null?PG_DSBY[P.ds].probs[P.pi]:null}
@@ -4135,7 +4137,10 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act^=pg]"
       if(last){const cur=(P.code[P.lang]||"").trim();if(!cur||cur===(P.lang==="sql"?PG_EX.sql.code:PG_EX[P.lang]).trim())P.code[P.lang]=last;pgSave();renderPlay();pgRun()}};inp.click()}});
 
 
-function renderArena(){const A=S.ar;if(A.open){clearInterval(A.cd);renderArProblem();return}clearInterval(A.timer);if(A.view==="play"){clearInterval(A.cd);renderPlay();return}
+function arNav(A){if(!A._navUp){A._navUp=1;let n={};try{n=JSON.parse(localStorage.getItem("cw_ar_nav")||"{}")||{}}catch(_){}
+    if(n.view==="play"&&A.view===undefined)A.view="play";if(n.open&&AR_BY[n.open]&&A.open==null){A.open=n.open;A.res=null;A.overTold=0;if(AR_BY[n.open].kind==="code"&&A.lang==="python")setTimeout(()=>{try{arPyWorker()}catch(_){}},0)}}
+  try{localStorage.setItem("cw_ar_nav",JSON.stringify({view:A.view==="play"?"play":"",open:A.open||null}))}catch(_){}}
+function renderArena(){const A=S.ar;arNav(A);if(A.open){clearInterval(A.cd);renderArProblem();return}clearInterval(A.timer);if(A.view==="play"){clearInterval(A.cd);renderPlay();return}
   if(!A.stats&&!A.err){arLoad();$("#main").innerHTML=`<div class="cpage tpage arpage aq"><div class="aqhd"><h1>Arena</h1><p>Loading your tickets</p></div></div>`;return}
   if(A.track===undefined)A.track=arDefTrack();if(A.type===undefined)A.type="";
   const st0=A.stats||{solved:0,easy:0,medium:0,hard:0,total:AR_ALL.length,bank:{},topics:[],mine:{}},mine=st0.mine||{};
@@ -4205,7 +4210,7 @@ function arStartHtml(p){const what={debug:"Read the broken code, find the bug, f
       <li>${AR_ICO.eye}<span>Companies can replay how you wrote it: what you typed, what you pasted and when you left the page.${p.ai?" AI is allowed on this one.":""}</span></li>
       ${p.ch?"":`<li>${AR_ICO.dot}<span>Want to just practice? You can, but this problem won't count as timed later.</span></li>`}</ul>
     <div class="arsbtns"><button class="btn brand" data-act="arstart" data-t="1">${AR_ICO.play} Start${p.ch?"":" timed"}</button>${p.ch?"":`<button class="btn line" data-act="arstart" data-t="0">Practice untimed</button>`}</div></div>`}
-function renderArProblem(){const A=S.ar,p=arP(A.open);if(!p){A.open=null;renderArena();return}const m=arMine(p);
+function renderArProblem(){const A=S.ar,p=arP(A.open);if(!p){A.open=null;renderArena();return}arNav(A);const m=arMine(p);
   const solvedTag=m&&m.passed?`<span class="arok">${AR_ICO.check} Solved${m.timed&&m.secs!=null&&m.secs<=p.mins*60?` in ${arMins(m.secs)}`:""}</span>`:"";
   const head=`<div class="arhead"><button class="btn line sm2" data-act="arback">${SVGI.back} ${p.ch?"Back":"Arena"}</button><div class="arti"><h1>${esc(p.title)}</h1><div class="armeta">${p.ch?`<span class="ardf ard-ch">Challenge</span>`:`<span class="ardf ${arDiffCls(p.diff)}">${p.diff}</span>`}<span>${arTaskLabel(p)}</span><span>${esc(p.topic)}</span><span>${esc(TRACK[p.track]||p.track)}</span><span>${p.mins} min</span>${solvedTag}</div></div><div class="arhdr">${arClockHtml(p)}${!p.ch&&arMine(p)&&arMine(p).started&&!(arMine(p).passed)?`<button class="btn line sm arend" data-act="arend">End attempt</button>`:""}</div></div>`;
   if(!m||!m.started&&!m.tt&&!m.passed){$("#main").innerHTML=`<div class="cpage tpage arpage arprob">${head}${arStartHtml(p)}</div>`;return}
