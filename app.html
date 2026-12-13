@@ -4079,11 +4079,40 @@ async function pgRun(){const P=pgState(),L=P.lang,ed=$("#pgEd");if(ed)pgPut(P,ed
   if(b)b.disabled=false;pgStat("Done. Ctrl Enter runs again.");pgShow(P,html);const o=$("#pgOut");if(o&&html.includes("arv ok")){o.classList.remove("pop");void o.offsetWidth;o.classList.add("pop")}}
 document.addEventListener("input",e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains("pged"))return;pgPaint(t.id);const P=S.ar.pg;if(!P)return;if(t.id==="pgSet")P.setup=t.value;else pgPut(P,t.value);pgSave()});
 document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("pged"))pgPaint(t.id)},true);
-document.addEventListener("keydown",e=>{const ed=e.target;if(!ed||!ed.classList||!ed.classList.contains("pged"))return;
-  if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){e.preventDefault();pgRun();return}
-  if(e.key==="Tab"&&!e.shiftKey){e.preventDefault();ed.setRangeText(ed.dataset.lang==="py"?"    ":"  ",ed.selectionStart,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input",{bubbles:true}));return}
-  if(e.key==="Enter"&&!e.shiftKey&&!e.altKey){const v=ed.value,s=ed.selectionStart,ls=v.lastIndexOf("\n",s-1)+1,ind=(v.slice(ls,s).match(/^[ \t]*/)||[""])[0]+(ed.dataset.lang==="py"&&/:\s*$/.test(v.slice(ls,s))?"    ":"");
-    if(ind){e.preventDefault();ed.setRangeText("\n"+ind,s,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input",{bubbles:true}))}}});
+/* ---------- shared code editor keys (Arena and Playground) ---------- */
+function edEdit(ed,text,a,b,selA,selB){if(text===""&&a===b)return;ed.focus();ed.setSelectionRange(a,b);let ok=false;try{ok=text===""?document.execCommand("delete",false):document.execCommand("insertText",false,text)}catch(_){}
+  if(!ok||ed.value.slice(a,a+text.length)!==text){ed.setRangeText(text,a,b,"end");ed.dispatchEvent(new Event("input",{bubbles:true}))}
+  if(selA!=null)ed.setSelectionRange(selA,selB==null?selA:selB)}
+const ED_PAIRS={"(":")","[":"]","{":"}",'"':'"',"'":"'","`":"`"};
+document.addEventListener("keydown",e=>{const ed=e.target;if(!ed||ed.tagName!=="TEXTAREA"||!(ed.id==="arEd"||(ed.classList&&ed.classList.contains("pged"))))return;
+  if(e.isComposing||e.keyCode===229)return;
+  let lang;if(ed.id==="arEd"){const p=S.ar&&S.ar.open&&AR_BY[S.ar.open];lang=p?(arLangOf(p)==="js"?"js":arLangOf(p)==="sql"?"sql":"py"):"py"}else lang=ed.dataset.lang||"sql";
+  const unit=lang==="py"?"    ":"  ",cm=lang==="py"?"#":lang==="js"?"//":"--";
+  const v=ed.value,s=ed.selectionStart,en=ed.selectionEnd,mod=e.metaKey||e.ctrlKey;
+  if(mod&&e.key==="Enter"){e.preventDefault();if(ed.id==="arEd")document.querySelector('[data-act="'+(e.shiftKey?"arsubmit":"arrun")+'"]')?.click();else pgRun();return}
+  if(mod&&e.key==="/"){e.preventDefault();const ls=v.lastIndexOf("\n",s-1)+1;let le=v.indexOf("\n",Math.max(en-(en>s&&v[en-1]==="\n"?1:0),s));if(le<0)le=v.length;
+    const lines=v.slice(ls,le).split("\n"),re=new RegExp("^(\\s*)"+cm.replace(/[/#-]/g,"\\$&")+" ?"),all=lines.filter(l=>l.trim()).every(l=>re.test(l));
+    if(!lines.some(l=>l.trim()))return;const out=lines.map(l=>!l.trim()?l:all?l.replace(re,"$1"):l.replace(/^(\s*)/,"$1"+cm+" ")).join("\n");edEdit(ed,out,ls,le,ls,ls+out.length);return}
+  if(e.key==="Tab"&&!mod&&!e.altKey){e.preventDefault();
+    if(s!==en&&v.slice(s,en).includes("\n")||e.shiftKey){const ls=v.lastIndexOf("\n",s-1)+1,blk=v.slice(ls,en);
+      const nb=e.shiftKey?blk.replace(new RegExp("^ {1,"+unit.length+"}","gm"),""):blk.replace(/^(?=.)/gm,unit);if(nb===blk)return;
+      if(s===en){const d=nb.length-blk.length;edEdit(ed,nb,ls,en,Math.max(ls,s+d))}else edEdit(ed,nb,ls,en,ls,ls+nb.length);return}
+    edEdit(ed,unit,s,en);return}
+  if(e.key==="Enter"&&!e.shiftKey&&!e.altKey&&!mod){const ls=v.lastIndexOf("\n",s-1)+1,line=v.slice(ls,s),ind=(line.match(/^[ \t]*/)||[""])[0];
+    const open=lang==="py"?/[:{[(]\s*$/.test(line):/[{[(]\s*$/.test(line),close=/^[ \t]*[}\])]/.test(v.slice(en));
+    if(!ind&&!open)return;e.preventDefault();
+    if(open&&close&&/[{[(]\s*$/.test(line)){const t="\n"+ind+unit+"\n"+ind;edEdit(ed,t,s,en,s+1+ind.length+unit.length)}else edEdit(ed,"\n"+ind+(open?unit:""),s,en);return}
+  if(e.key==="Backspace"&&!mod&&!e.altKey&&s===en&&s>0){const prev=v[s-1],next=v[s];
+    if(ED_PAIRS[prev]&&ED_PAIRS[prev]===next){e.preventDefault();edEdit(ed,"",s-1,s+1);return}
+    const ls=v.lastIndexOf("\n",s-1)+1,pre=v.slice(ls,s);if(pre.length&&/^ +$/.test(pre)){const n=pre.length%unit.length||unit.length;if(n>1){e.preventDefault();edEdit(ed,"",s-n,s)}}return}
+  if(!mod&&!e.altKey&&e.key.length===1){const k=e.key,next=v[en]||"",prev=v[s-1]||"";
+    if(")]}\"'`".includes(k)&&s===en&&next===k&&(!"\"'`".includes(k)||true)){e.preventDefault();ed.setSelectionRange(s+1,s+1);return}
+    if(ED_PAIRS[k]){const q="\"'`".includes(k);
+      if(s!==en){e.preventDefault();const sel=v.slice(s,en);edEdit(ed,k+sel+ED_PAIRS[k],s,en,s+1,en+1);return}
+      if(q&&(/[\w\\]/.test(prev)||lang==="sql"&&k==="`"))return;
+      if(next&&!/[\s)\]},;:]/.test(next))return;
+      e.preventDefault();edEdit(ed,k+ED_PAIRS[k],s,en,s+1);return}}
+});
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act^=pg]");if(!el)return;const a=el.dataset.act,A=S.ar;
   if(a==="pgview"){A.view=el.dataset.v;A.open=null;renderArena();window.scrollTo(0,0);return}
   const P=pgState();const keep=()=>{const ed=$("#pgEd");if(ed)pgPut(P,ed.value);const se=$("#pgSet");if(se)P.setup=se.value};
@@ -4216,20 +4245,6 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="arEd")arPaint(
 function arGutter(){arPaint();const ed=$("#arEd"),g=$("#arGut");if(!ed||!g)return;const n=ed.value.split("\n").length;g.innerHTML=Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join("");g.scrollTop=ed.scrollTop}
 
 /* editor keys: tab indents, enter keeps indentation */
-document.addEventListener("keydown",e=>{const ed=e.target;if(!ed||ed.id!=="arEd")return;const p=arP(S.ar.open);if(!p)return;
-  const unit=p.kind==="code"&&S.ar.lang==="js"?"  ":"    ";const v=ed.value,s=ed.selectionStart,en=ed.selectionEnd;
-  const ins=t=>{ed.setRangeText(t,ed.selectionStart,ed.selectionEnd,"end");ed.dispatchEvent(new Event("input",{bubbles:true}))};
-  if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){e.preventDefault();document.querySelector('[data-act="'+(e.shiftKey?"arsubmit":"arrun")+'"]')?.click();return}
-  if(e.key==="Tab"){e.preventDefault();
-    if(s!==en&&v.slice(s,en).includes("\n")){const ls=v.lastIndexOf("\n",s-1)+1,blk=v.slice(ls,en);const nb=e.shiftKey?blk.replace(new RegExp("^ {1,"+unit.length+"}","gm"),""):blk.replace(/^/gm,unit);
-      ed.setRangeText(nb,ls,en,"select");ed.dispatchEvent(new Event("input",{bubbles:true}));return}
-    if(e.shiftKey){const ls=v.lastIndexOf("\n",s-1)+1;if(v.slice(ls,ls+unit.length)===unit){ed.setRangeText("",ls,ls+unit.length,"end");ed.dispatchEvent(new Event("input",{bubbles:true}))}return}
-    ins(unit);return}
-  if(e.key==="Enter"&&!e.shiftKey&&!e.altKey){const ls=v.lastIndexOf("\n",s-1)+1,line=v.slice(ls,s),ind=(line.match(/^[ \t]*/)||[""])[0];
-    const open=/[:{[(]\s*$/.test(line);const close=/^\s*[}\])]/.test(v.slice(en));e.preventDefault();
-    if(open&&close&&/[{[(]\s*$/.test(line)){ins("\n"+ind+unit+"\n"+ind);const c=ed.selectionStart-ind.length-1;ed.setSelectionRange(c,c)}else ins("\n"+ind+(open?unit:""));return}
-  if(e.key==="Backspace"&&s===en&&s>0){const ls=v.lastIndexOf("\n",s-1)+1,pre=v.slice(ls,s);if(pre.length&&/^ +$/.test(pre)&&pre.length%unit.length===0){e.preventDefault();ed.setRangeText("",s-unit.length,s,"end");ed.dispatchEvent(new Event("input",{bubbles:true}))}}
-});
 document.addEventListener("input",e=>{const t=e.target;const p=arP(S.ar.open);if(!p)return;
   if(t.id==="arEd"){arLs.set(arDraftKey(p),t.value);arGutter();return}
   if(t.dataset&&t.dataset.arq!=null){const a=S.ar.ans[p.id]||(S.ar.ans[p.id]=[]);a[+t.dataset.arq]=t.value;arLs.set("ar:"+p.id+":case",JSON.stringify(a))}});
