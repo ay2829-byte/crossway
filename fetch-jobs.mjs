@@ -18,11 +18,13 @@ const nap=ms=>new Promise(r=>setTimeout(r,ms));
 // one call, retried when the site says slow down (429) or has a hiccup (5xx, timeout), with a growing pause
 // at most a few requests at once per site, so boards stop answering 429 (too many requests)
 const HOSTCAP={"boards-api.greenhouse.io":10,"api.lever.co":4,"api.ashbyhq.com":6,"api.smartrecruiters.com":8};const hostN={},hostQ={};
-function hostKey(url){let h="";try{h=new URL(url).hostname}catch{};return h}
-function hostCap(h){return HOSTCAP[h]||(/myworkdayjobs\.com$|oraclecloud\.com$/.test(h)?3:12)}
+// Workday limits each data center (wd1, wd5, ...) as a whole, not each company, so they share one lane
+function hostKey(url){let h="";try{h=new URL(url).hostname}catch{};const m=h.match(/\.(wd\d+\.myworkdayjobs\.com)$/);return m?m[1]:h}
+function hostCap(h){return HOSTCAP[h]||(/myworkdayjobs\.com$/.test(h)?2:/oraclecloud\.com$/.test(h)?3:12)}
 async function hostTake(h){const cap=hostCap(h);while((hostN[h]||0)>=cap)await new Promise(r=>(hostQ[h]=hostQ[h]||[]).push(r));hostN[h]=(hostN[h]||0)+1}
 function hostGive(h){hostN[h]--;const q=hostQ[h];if(q&&q.length)q.shift()()}
-async function getJSON(url,opt={},ms=25000){const h=hostKey(url);await hostTake(h);try{return await getJSON1(url,opt,ms)}finally{hostGive(h)}}
+const hostLast={};
+async function getJSON(url,opt={},ms=25000){const h=hostKey(url);await hostTake(h);try{if(/myworkdayjobs/.test(h)){const gap=hostLast[h]?hostLast[h]+400-Date.now():0;if(gap>0)await nap(gap);hostLast[h]=Date.now()}return await getJSON1(url,opt,ms)}finally{hostGive(h)}}
 async function getJSON1(url,opt={},ms=25000){for(let k=0;k<5;k++){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{...opt,headers:{...UA,...(opt.headers||{})},signal:c.signal});tick(url,r.status);
     if(r.status===429||r.status>=500){if(k<4&&Date.now()<DEADLINE){const ra=+r.headers.get("retry-after");await nap(r.status===429?Math.min(60000,(ra>0?ra*1000:0)||(k+1)*6000):(k+1)*2000);continue}return null}
@@ -159,10 +161,10 @@ async function google(){const out=[];for(let p=1;p<=150&&Date.now()<DEADLINE;p++
     const seg=id=>{const a=h.indexOf('["'+id+'","');if(a<0)return"";const b=h.slice(a+30).search(/\["\d{15,}","/);return strip(h.slice(a,b<0?a+12000:a+30+b).replace(/\\u003c/g,"<").replace(/\\u003e/g,">").replace(/\\n/g," ").replace(/\\u0026/g,"&")).slice(0,6000)};
     ids.forEach(m=>{if(seen.has(m[1]))return;seen.add(m[1]);const t=m[2].replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());out.push({co:"Google",tok:"google",t,loc:locs[li++]||"",dept:"",url:`https://www.google.com/about/careers/applications/jobs/results/${m[1]}-${m[2]}`,at:"",txt:seg(m[1]),wp:""})})}console.log(`::notice title=Google::${out.filter(r=>minYears(r.txt)>0).length} of ${out.length} with years`);return out}
 // Microsoft moved to an Eightfold site; its search pages hand back 10 roles at a time
-async function microsoftPcsx(){const base="https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=&num=10&start=",wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function microsoftPcsx(){const base="https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=United%20States&num=10&start=",wait=ms=>new Promise(r=>setTimeout(r,ms));
   // the site rate limits, so go one page at a time and back off when it says slow down
   const get=async st=>{for(let k=0;k<5;k++){try{const r=await fetch(base+st,{headers:{...UA,"User-Agent":"Mozilla/5.0 (compatible; JunctionJobsBot/1.0; +https://crosswayhq.com)"},signal:AbortSignal.timeout(20000)});if(r.status===429){await wait(4000*(k+1));continue}if(!r.ok)return null;return await r.json()}catch{await wait(1500)}}return null};
-  const out=[];let total=Infinity;for(let st=0;st<Math.min(total,4000)&&Date.now()<DEADLINE;st+=10){const j=await get(st);const L=j&&j.data&&j.data.positions;if(!Array.isArray(L)||!L.length)break;if(st===0)total=+j.data.count||0;
+  const out=[];let total=Infinity;for(let st=0;st<Math.min(total,4000)&&Date.now()<DEADLINE;st+=10){let j=await get(st);if(!j){await wait(30000);j=await get(st)}const L=j&&j.data&&j.data.positions;if(!Array.isArray(L)||!L.length)break;if(st===0)total=+j.data.count||0;
     L.forEach(x=>out.push({co:"Microsoft",tok:"microsoft",t:x.name,loc:(x.standardizedLocations&&x.standardizedLocations.length?x.standardizedLocations:x.locations||[]).slice(0,3).join(" / "),dept:x.department||"",url:"https://apply.careers.microsoft.com"+(x.positionUrl||("/careers/job/"+x.id)),at:x.postedTs?new Date(x.postedTs*1000).toISOString():"",txt:"",det:{u:`https://apply.careers.microsoft.com/api/pcsx/position_details?position_id=${x.id}&domain=microsoft.com&hl=en`,k:"ms"},wp:/remote/i.test(x.workLocationOption||"")?"remote":/hybrid/i.test(x.workLocationOption||"")?"hybrid":""}));await wait(350)}
   return out}
 async function microsoftAll(){const a=await microsoftPcsx().catch(()=>[]);if(a.length>=200)return a;const b=await microsoft().catch(()=>[]);return a.concat(b)}
@@ -295,8 +297,8 @@ async function main(){const t0=Date.now();const today=Math.round(t0/864e5);
    const first=L=>{L.sort((a,b)=>rank(a)-rank(b));const n={};return L.filter(r=>{const k=String(r.co||"");n[k]=(n[k]||0)+1;return n[k]<=(isBrand(r.co)?BRAND_CO:PER_CO)})};
    const read=(r,x)=>{if(!x)return false;r.txt=(r.txt?r.txt+" ":"")+strip(x).slice(0,8000);if(!(minYears(r.txt)>0))r.yp=0;return true};
    const tally={};const note=(k,s)=>{const t=tally[k]=tally[k]||{};t[s]=(t[s]||0)+1};
-   const workdayAll=async()=>{const L=first(raw.filter(r=>r.wdApi&&!r.txt&&need(r)));const cap=+(process.env.WD_DETAILS||60000);let got=0;
-     await pool(L.slice(0,cap),32,async r=>{const j=await getJSON(r.wdApi,{},15000);const d=j&&j.jobPostingInfo;if(d&&d.jobDescription&&read(r,d.jobDescription))got++;return[]},dl);
+   const workdayAll=async()=>{const L=first(raw.filter(r=>r.wdApi&&!r.txt&&need(r)&&["eng","data","product","design"].includes(family(String(r.t||""),r.dept))));const cap=+(process.env.WD_DETAILS||60000);let got=0;
+     await pool(L.slice(0,cap),8,async r=>{const j=await getJSON(r.wdApi,{},15000);const d=j&&j.jobPostingInfo;if(d&&d.jobDescription&&read(r,d.jobDescription))got++;return[]},dl);
      return `Workday ${got} of ${L.length}`};
    // SmartRecruiters: one posting at a time; the ad has description and qualification sections
    const smartAll=async()=>{const L=first(raw.filter(r=>r.srApi&&need(r)));let got=0;
