@@ -1891,17 +1891,21 @@ input,select,textarea{border-radius:14px}
 @media (max-width:900px){.pgp b{white-space:normal}}
 </style>
 <style id="h1bcss">
-.jbdm{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:640px){.jbdm{grid-template-columns:repeat(2,1fr)}.jbdm .h1bd{grid-column:1/-1}}
-.h1bt,.h1bb,.jbdm .h1bd b{--c:#64748B}
-.h1bt.st,.h1bb.st,.jbdm .h1bd b.st{--c:var(--m-hi,#15803D)}.h1bt.li,.h1bb.li,.jbdm .h1bd b.li{--c:#0E7490}.h1bt.po,.h1bb.po,.jbdm .h1bd b.po{--c:#B45309}.h1bt.un,.h1bb.un,.jbdm .h1bd b.un,.h1bt.no,.h1bb.no,.jbdm .h1bd b.no{--c:#8A8A96}
-@media (prefers-color-scheme:dark){.h1bt.li,.h1bb.li,.jbdm .h1bd b.li{--c:#22D3EE}.h1bt.po,.h1bb.po,.jbdm .h1bd b.po{--c:#FBBF24}.h1bt.un,.h1bb.un,.jbdm .h1bd b.un,.h1bt.no,.h1bb.no,.jbdm .h1bd b.no{--c:#9A9AA6}}
-.jbres .jbr .tg .h1bt{color:var(--c)!important;background:color-mix(in srgb,var(--c) 12%,transparent)!important;font-weight:600}
-.jbdm .h1bd b{color:var(--c)}
-.jbh1b{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
-.jbh1b .jbfh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.jbh1b h4{margin:0;font-size:14px}
-.jbh1b p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2,inherit)}.jbh1b small{display:block;margin-top:8px;font-size:12px;color:var(--mut,#888)}
-.h1bb{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.jbdm.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:640px){.jbdm.five{grid-template-columns:repeat(2,1fr)}.jbdm.five .h1bd{grid-column:1/-1}}
+.hb{--c:var(--m-hi,#15803D);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--c)}
+.hb.po{--c:#B45309}.hb.un{--c:#C2410C}.hb.no{--c:#8A8A96}
+@media (prefers-color-scheme:dark){.hb.po{--c:#FBBF24}.hb.un{--c:#FB923C}.hb.no{--c:#8A8A96}}
+.hb em{font-style:normal;letter-spacing:.02em}
+.hb svg.bars{width:17px;height:13px;flex:none;display:block}.hb svg.bars rect{fill:currentColor;opacity:.22}.hb svg.bars rect.on{opacity:1}
+.jbr.hash .tg{grid-column:2/3}
+.jbr .hb.row{grid-column:3;grid-row:3;align-self:end;justify-self:end;margin-bottom:3px}
+.jbdm .h1bd b{display:flex;align-items:center;gap:8px}.jbdm .h1bd .hb em{display:none}.jbdm .h1bd .hb svg.bars{width:19px;height:15px}
+.jbdm .h1bd b.po{color:#B45309}.jbdm .h1bd b.un{color:#C2410C}.jbdm .h1bd b.no{color:var(--muted,#888)}
+.jbh1b{margin-top:18px}
+.jbh1b h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--muted,#6E6E7A)}
+.jbh1b p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink2,inherit)}
+.jbh1b small{display:block;margin-top:6px;font-size:12px;color:var(--faint,#A0A0AB)}
 </style>
 </head>
 <body>
@@ -2397,7 +2401,7 @@ function renderSeeker(){
          <div class="fact">${I.brief}<div><b>${esc((c.titles&&c.titles.length?c.titles:c.roles.map(x=>TRACK[x]+" roles")).join(", ")||"Any roles")}</b><span>Teams you want to join</span></div></div>
          <div class="fact">${I.pin}<div><b>${pv?"Kept private":esc(c.locs.join(", ")||"Anywhere")}</b><span>${c.remote?"Also open to remote":"In person or hybrid"}</span></div></div>
          <div class="fact">${I.money}<div><b>${pv?"Kept private":c.pay?`${money(c.pay,c.cur)} a year`:"Not set"}</b><span>Minimum base pay</span></div></div>
-         <div class="fact">${I.pass}<div><b>${c.sponsor?"Needs sponsorship":"No sponsorship needed"}</b><span>Work authorization</span></div></div></div></section>
+         <div class="fact">${I.pass}<div><b>${c.sponsor?"Needs H1B sponsorship":"No sponsorship needed"}</b><span>Work authorization</span></div></div></div></section>
        <section class="sect"><div class="secth"><h2>Skills</h2>${ed("skills")}</div><div class="tags">${c.skills.filter(s=>!toolDom(s)).map(s=>`<span class="tagl">${esc(s)}</span>`).join("")||`<span class="hint">No skills yet</span>`}</div></section>
        ${c.skills.some(toolDom)?`<section class="sect"><div class="secth"><h2>Tech stack</h2>${ed("skills")}</div><div class="tags tech">${c.skills.filter(toolDom).map(s=>{const d=toolDom(s);return `<span class="tagl">${logoBox(s,d==="-"?"":FAV(d),"tk")}${esc(s)}</span>`}).join("")}</div></section>`:""}
        <section class="sect"><div class="secth"><h2>Experience</h2>${ed("exp")}</div><div class="xp">${c.exp.map(expItem).join("")||`<span class="hint">Nothing added yet</span>`}</div></section>
@@ -2439,7 +2443,7 @@ function edBody(k){
     <div class="f"><span class="lbl">Cities or countries</span>${chipBox("locs",D.locs,"placeList","Type a city or country")}<span class="hint">Add cities or whole countries. A country matches every city in it.</span></div>
     <div class="f"><label for="eP">Minimum pay (in thousands, per year)</label><div class="payrow"><select id="eCur" data-d="cur" data-curfor="eP">${curOpts(D.cur)}</select><input id="eP" type="number" min="0" step="5" data-d="pay" value="${D.pay||""}" data-payprev="ePv" data-cur="eCur"></div><span class="hint" id="ePv">${D.pay?money(D.pay,D.cur)+" a year":""}</span></div>
     <label class="sw"><input type="checkbox" data-d="remote" ${D.remote?"checked":""}><span class="tr"></span>Open to remote roles</label>
-    <label class="sw"><input type="checkbox" data-d="sponsor" ${D.sponsor?"checked":""}><span class="tr"></span>I need visa sponsorship</label>`;
+    <label class="sw"><input type="checkbox" data-d="sponsor" ${D.sponsor?"checked":""}><span class="tr"></span>I need H1B visa sponsorship</label>`;
   if(k==="skills")return `<div class="f"><label for="eS">Search</label><input id="eS" placeholder="Try SQL or Figma" autocomplete="off"></div>
     <span class="hint" id="skN">${D.skills.length} selected. Your first skill shows on your tile.</span><div class="tags" id="skGrid">${skGrid("")}</div>`;
   if(k==="links")return linksEditor();
@@ -4792,7 +4796,7 @@ const jbAgoLong=d=>{const n=jbDay()-d;return n<=0?"Posted today":n===1?"Posted y
 /* ---------- load ---------- */
 // Roles refresh every few hours on the jobs-data branch; the site copy is a fallback
 const JB_LIVE="https://raw.githubusercontent.com/ay2829-byte/crossway/jobs-data/";
-function jbLoad(){h1bLoad();if(JB.data||JB.loading)return;JB.loading=true;
+function jbLoad(){if(JB.data||JB.loading)return;JB.loading=true;
   const done=d=>{const jobs=d.rows.map((r,i)=>({i,co:d.cos[r[0]],dom:jbFixDom(d.cos[r[0]],(d.doms||[])[r[0]]),t:r[1],loc:d.locs[r[2]],fam:jbFixFam(r[1],d.fams[r[3]]||"other"),lvl:["intern","entry","mid","senior"][r[4]]||"mid",wp:["remote","hybrid","onsite"][r[5]]||"onsite",day:r[6],url:Array.isArray(r[7])?d.pres[r[7][0]]+r[7][1]:r[7],src:(d.srcs||[])[r[11]]||"",pay:r[8],sk:r[9].map(k=>d.skills[k]),yrs:typeof r[10]==="number"?r[10]:-1,tl:(r[1]+" "+d.cos[r[0]]).toLowerCase(),ll:(d.locs[r[2]]||"").toLowerCase()}));
     JB.data={jobs,updated:d.updated,shard:d.shard||1000,demo:!!d.demo,base:d._base||"/jobs-feed/",ver:d.ver||""};JB.loading=false;jbScoreAll();if(S.stab==="jobs")renderJobs()};
   if(window.JOBS_DEMO){setTimeout(()=>done(window.JOBS_DEMO),60);return}
@@ -4823,11 +4827,12 @@ function h1b(j){if(!JB.h1b)return null;if(j._h!==undefined)return j._h;const H=J
   const cs=Math.min(1,Math.log10(tot+1)/Math.log10(400)),rs=rn?Math.max(base,Math.min(1,Math.log10(rn+1)/Math.log10(40))):base*(tot>=100?.9:.6),rec=fy[H.Y]?1:fy[H.Y-1]?.6:0;
   return j._h={s:Math.round(100*(.6*cs+.3*rs+.1*rec)),tot,rn,ro,fy,pay:ro&&ww[ro[0]]}}
 const h1bLab=h=>H1B_LAB.find(x=>h.s>=x[0]);
-const h1bOn=()=>!!(JB.h1bOnly||(JB.me&&JB.me.sponsor));
-function h1bCard(j){const h=h1b(j);if(!h)return"";const [,lab,cls]=h1bLab(h),H=JB.h1b,yrs=Object.keys(h.fy).sort().reverse();
+const h1bOn=()=>!!(JB.me&&JB.me.sponsor);
+const h1bBars=(h,cls="")=>{const l=h1bLab(h),n={st:4,li:3,po:2,un:1,no:0}[l[2]];return `<span class="hb ${l[2]} ${cls}" title="H1B sponsorship: ${l[1]}"><em>H1B</em><svg class="bars" viewBox="0 0 17 13" aria-hidden="true">${[1,2,3,4].map(k=>`<rect x="${(k-1)*4.5}" y="${13-[4,7,10,13][k-1]}" width="3" height="${[4,7,10,13][k-1]}" rx="1.2" class="${k<=n?"on":""}"/>`).join("")}</svg></span>`};
+function h1bCard(j){const h=h1bOn()&&h1b(j);if(!h)return"";const [,lab,cls]=h1bLab(h),H=JB.h1b,yrs=Object.keys(h.fy).sort().reverse();
   const line=h.no?`This posting asks for US citizenship or a security clearance, so it can't sponsor a visa.`:!h.tot?`We found no H1B filings for ${esc(j.co)} in ${H.years.join(" or ")}. Companies with no record rarely sponsor.`:
     `${esc(j.co)} filed <b>${h.tot.toLocaleString()}</b> H1B ${h.tot===1?"application":"applications"} (${yrs.map(y=>`${(h.fy[y]||0).toLocaleString()} in ${y}`).join(", ")}).`+(h.ro?(h.rn?` <b>${h.rn.toLocaleString()}</b> were for ${esc(h.ro[1])} roles${h.pay?`, with a typical filed salary of <b>$${h.pay}k</b>`:""}.`:` None were for ${esc(h.ro[1])} roles, so this one is less certain.`):"");
-  return `<div class="jbh1b ${cls}"><div class="jbfh"><h4>Visa sponsorship</h4><span class="h1bb ${cls}">H1B ${lab}</span></div><p>${line}</p><small>From public Department of Labor H1B filings. A record shows a company has sponsored before, not that it will for this role.</small></div>`}
+  return `<div class="jbh1b ${cls}"><h4>H1B sponsorship</h4><p>${line}</p><small>From public Department of Labor H1B filings. A record shows a company has sponsored before, not that it will for this role.</small></div>`}
 
 /* ---------- match ---------- */
 /* the feed labels some roles by department: "Production" reads as product and any Analyst as data. Recheck those from the title. */
@@ -4928,7 +4933,7 @@ function jbGoalWeights(me){if(!me.tn.length)return;const b=jbBeh(),now=Date.now(
 const JB_BRANDS=new Set("oracle salesforce nvidia adobe intel microsoft amazon google apple meta ibm cisco dell hp hpe vmware servicenow workday intuit paypal visa mastercard americanexpress capitalone jpmorganchase jpmorgan goldmansachs morganstanley bankofamerica wellsfargo citi blackrock fidelity charlesschwab deloitte pwc ey kpmg accenture mckinsey bcg bain stripe airbnb uber lyft doordash instacart spotify netflix linkedin snap pinterest reddit dropbox atlassian shopify block coinbase robinhood databricks snowflake datadog cloudflare mongodb twilio zoom hubspot zendesk okta crowdstrike paloaltonetworks fortinet qualcomm amd micron texasinstruments appliedmaterials broadcom tesla spacex boeing lockheedmartin northropgrumman rtx generalmotors ford toyota walmart target costco homedepot nike starbucks disney comcast att verizon tmobile pfizer johnsonandjohnson merck abbvie unitedhealthgroup cvshealth anthropic openai scaleai figma notion canva samsung sony siemens sap adp expedia booking zillow wayfair chewy etsy ebay duolingo ramp plaid brex rippling gusto affirm sofi chime discord roblox epicgames ea riotgames grammarly asana airtable gitlab elastic confluent hashicorp janestreet citadel twosigma hudsonrivertrading point72 bridgewater statestreet pnc truist usbank ally discover synchrony spglobal moodys bloomberg nasdaq mckesson cardinalhealth honeywell 3m generalelectric gehealthcare gevernova geaerospace caterpillar deere johndeere ups fedex deltaairlines unitedairlines marriott hilton nordstrom bestbuy lululemon pepsico cocacola procterandgamble unilever nestle mondelez generalmills mcdonalds tiktok bytedance waymo nuro zoox cruise wiz samsara benchling vercel cursor perplexity harvey linear retool mercury deel vanta clay glean cohere mistral huggingface elevenlabs palantir anduril andurilindustries rivian lucid amgen gilead moderna medtronic abbott stryker elevance cigna humana lilly elililly bristolmyerssquibb redhat zscaler rubrik verkada applovin lattice nextdoor roku twitch warnerbros nbcuniversal paramount".split(" "));
 const jbBrandKey=co=>String(co||"").toLowerCase().replace(/&/g,"and").replace(/\b(inc|corp|corporation|company|co|llc|ltd|group|holdings|technologies|usa|us|services)\b\.?/g,"").replace(/[^a-z0-9]/g,"");
 const jbBrand=j=>j._b!==undefined?j._b:(j._b=JB_BRANDS.has(jbBrandKey(j.co)));
-function jbScoreAll(){if(!JB.data)return;const me=jbMe();jbGoalWeights(me);JB.me=me;JB.pref=jbPrefs();JB.data.jobs.forEach(j=>j.m=jbScore(j,me));JB.top=null}
+function jbScoreAll(){if(!JB.data)return;const me=jbMe();jbGoalWeights(me);JB.me=me;JB.pref=jbPrefs();JB.data.jobs.forEach(j=>j.m=jbScore(j,me));JB.top=null;if(me.sponsor)h1bLoad()}
 function jbWhy(j){const me=JB.me||jbMe(),p=jbParts(j,me),out=[];
   if(p.title>=.8&&p.tHit)out.push(`It's the role you're after: ${p.tHit}`);else if(p.fam>=1)out.push(`It's a ${JB_FAMN[j.fam].toLowerCase()} role, which is what you're looking for`);
   if(j.yrs>0){if(p.yf>=1)out.push(`They ask for ${j.yrs}+ years and you have ${me.yrs}`)}
@@ -5037,22 +5042,22 @@ function jbFiltered(){const q=JB.q.toLowerCase().split(/\s+/).filter(Boolean),lo
   const locs=loc?loc.split(/\s*(?:,|\bor\b|\/)\s*/).filter(Boolean):[];const wantRemote=locs.includes("remote");const places=locs.filter(l=>l!=="remote"&&l!=="anywhere");
   const hid=jbHidden(),ap=JB.applied?jbApplied():null,me=JB.me||jbMe(),mine=JB.here!==false&&!locs.length&&!ap&&!sv&&(me.locs.length||me.ctry.size);
   const pm=p=>{const c=JB_CTRY_ALIAS[p]||p;return JB_CTRY[c]?(j=>jbCountryOf(j.ll)===c):(j=>j.ll.includes(p))},pms=places.map(pm);
-  let a=JB.data.jobs.filter(j=>(!mine||jbLocFit(j,me)>=.6)&&!hid.has(j.url)&&(!ap||ap.has(j.url))&&(!JB.fam||j.fam===JB.fam)&&(!JB.lvl||j.lvl===JB.lvl)&&(!JB.wp.length||JB.wp.includes(j.wp))&&(!JB.days||today-j.day<=JB.days)&&(!sv||sv.has(j.url))&&(!JB.h1bOnly||(()=>{const h=h1b(j);return h&&h.s>=30})())
+  let a=JB.data.jobs.filter(j=>(!mine||jbLocFit(j,me)>=.6)&&!hid.has(j.url)&&(!ap||ap.has(j.url))&&(!JB.fam||j.fam===JB.fam)&&(!JB.lvl||j.lvl===JB.lvl)&&(!JB.wp.length||JB.wp.includes(j.wp))&&(!JB.days||today-j.day<=JB.days)&&(!sv||sv.has(j.url))&&(!JB.h1bOnly||!h1bOn()||(()=>{const h=h1b(j);return h&&h.s>=30})())
     &&q.every(w=>j.tl.includes(w))&&(!locs.length||(wantRemote&&j.wp==="remote")||pms.some(f=>f(j))));
   const ca=j=>(JB.cnt[j.url]||{}).a||0,cc=j=>(JB.cnt[j.url]||{}).c||0;
-  if(JB.sort==="h1b"){const hs=j=>{const h=h1b(j);return h?h.s:-1};return a.sort((x,y)=>hs(y)-hs(x)||(y.ms||y.m)-(x.ms||x.m))}
+  if(JB.sort==="h1b"&&h1bOn()){const hs=j=>{const h=h1b(j);return h?h.s:-1};return a.sort((x,y)=>hs(y)-hs(x)||(y.ms||y.m)-(x.ms||x.m))}
   return JB.sort==="new"?a.sort((x,y)=>y.day-x.day||y.m-x.m):JB.sort==="pop"?a.sort((x,y)=>ca(y)-ca(x)||cc(y)-cc(x)||y.m-x.m):a.sort((x,y)=>(y.ms||y.m)-(x.ms||x.m)||y.day-x.day)}
 function jbCities(){if(JB.cities)return JB.cities;const c={};JB.data.jobs.forEach(j=>{j.loc.split(/[\/;|]/).forEach(p=>{const k=p.replace(/\(.*?\)/g,"").trim();if(k&&k.length<40&&!/remote/i.test(k))c[k]=(c[k]||0)+1})});
   return JB.cities=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,60).map(x=>x[0])}
 
 /* ---------- render ---------- */
 const JI={search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',pin:'<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',out:'<path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/>',back:'<path d="M15 6l-6 6 6 6"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>'};
-function jbRow(j,sel){return `<button class="jbr ${sel?"sel":""}" data-act="jbsel" data-i="${j.i}">${jbLogo(j.co,"",j.dom)}<b>${esc(j.t)}</b><span class="p ${jbTone(j.m)}"><i>${j.m}%</i></span><span class="c">${esc(j.co)} · ${esc(j.loc||"Location not listed")}</span><span class="tm">${jbAgo(j.day)}</span>
-  <span class="tg">${JB.me&&j.sk.some(s=>JB.me.ar[s])?`<span class="ar">Fits your Arena</span>`:""}<span>${JB_LVLN[j.lvl]}</span>${j.wp!=="onsite"?`<span>${j.wp==="remote"?"Remote":"Hybrid"}</span>`:""}${j.pay?`<span>${esc(j.pay)}</span>`:""}${(()=>{if(!h1bOn())return"";const h=h1b(j);if(!h)return"";const l=h1bLab(h);return `<span class="h1bt ${l[2]}">H1B ${l[1]}</span>`})()}${jbApplied().has(j.url)?`<span class="apd">Applied</span>`:""}${(JB.cnt[j.url]||{}).a?`<span class="ppl">${JB.cnt[j.url].a} applied</span>`:""}</span></button>`}
-function jbDetail(j){if(!j)return `<div class="jbdet empty"><p class="hint">Pick a job to see why it fits.</p></div>`;const w=jbWhy(j),_h1=(()=>{const me=JB.me;if(!me||!me.sponsor||(w.miss&&!/^Missing:/.test(w.miss)))return;const h=h1b(j);if(h&&h.s<30)w.miss=h.no?"Missing: needs US citizenship or clearance":h.tot?`Missing: ${j.co} rarely sponsors this kind of role`:`Missing: no H1B record at ${j.co}`})(),sv=jbSaved().has(j.url),ap=jbApplied().has(j.url),host=(()=>{try{return new URL(j.url).hostname.replace(/^www\./,"")}catch(_){return""}})();
+function jbRow(j,sel){const hh=h1bOn()?h1b(j):null;return `<button class="jbr ${sel?"sel":""} ${hh?"hash":""}" data-act="jbsel" data-i="${j.i}">${hh?h1bBars(hh,"row"):""}${jbLogo(j.co,"",j.dom)}<b>${esc(j.t)}</b><span class="p ${jbTone(j.m)}"><i>${j.m}%</i></span><span class="c">${esc(j.co)} · ${esc(j.loc||"Location not listed")}</span><span class="tm">${jbAgo(j.day)}</span>
+  <span class="tg">${JB.me&&j.sk.some(s=>JB.me.ar[s])?`<span class="ar">Fits your Arena</span>`:""}<span>${JB_LVLN[j.lvl]}</span>${j.wp!=="onsite"?`<span>${j.wp==="remote"?"Remote":"Hybrid"}</span>`:""}${j.pay?`<span>${esc(j.pay)}</span>`:""}${jbApplied().has(j.url)?`<span class="apd">Applied</span>`:""}${(JB.cnt[j.url]||{}).a?`<span class="ppl">${JB.cnt[j.url].a} applied</span>`:""}</span></button>`}
+function jbDetail(j){if(!j)return `<div class="jbdet empty"><p class="hint">Pick a job to see why it fits.</p></div>`;const w=jbWhy(j),_h1=(()=>{const me=JB.me;if(!me||!me.sponsor||(w.miss&&/stretch/.test(w.miss)))return;const h=h1b(j);if(h&&h.s<30)w.miss=h.no?"Missing: needs US citizenship or clearance":h.tot?`Missing: ${j.co} rarely sponsors this kind of role`:`Missing: no H1B record at ${j.co}`})(),sv=jbSaved().has(j.url),ap=jbApplied().has(j.url),host=(()=>{try{return new URL(j.url).hostname.replace(/^www\./,"")}catch(_){return""}})();
   return `<div class="jbdet">${JB.mobileDetail?`<button class="jbback" data-act="jbback">${svg(JI.back)}Back to jobs</button>`:""}
     <div class="jbdh">${jbLogo(j.co,"big",j.dom)}<div><h2>${esc(j.t)}</h2><small>${esc(j.co)} · ${esc(j.loc||"Location not listed")} · ${jbAgoLong(j.day)}</small></div><button class="jbstar ${sv?"on":""}" data-act="jbsave" data-u="${esc(j.url)}" aria-label="${sv?"Saved":"Save"}" title="${sv?"Saved":"Save"}"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div>
-    <div class="jbdm"><div><span><svg viewBox="0 0 24 24"><path d="M5 20v-5M12 20V10M19 20V4"/></svg>Level</span><b>${JB_LVLN[j.lvl]}</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3 3-5 6-5s5.4 2 6 5M16 5a3 3 0 0 1 0 6M18 14c1.7.6 2.8 2.4 3 5"/></svg>Team</span><b>${JB_FAMN[j.fam]}</b></div><div><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Where</span><b>${j.wp==="remote"?"Remote":j.wp==="hybrid"?"Hybrid":"Onsite"}</b></div><div><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Pay</span><b>${esc(j.pay||"Not listed")}</b></div>${(()=>{const h=h1b(j);if(!h)return"";const l=h1bLab(h);return `<div class="h1bd"><span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/></svg>H1B</span><b class="${l[2]}">${l[1]}</b></div>`})()}</div>
+    <div class="jbdm ${h1bOn()&&h1b(j)?"five":""}"><div><span><svg viewBox="0 0 24 24"><path d="M5 20v-5M12 20V10M19 20V4"/></svg>Level</span><b>${JB_LVLN[j.lvl]}</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3 3-5 6-5s5.4 2 6 5M16 5a3 3 0 0 1 0 6M18 14c1.7.6 2.8 2.4 3 5"/></svg>Team</span><b>${JB_FAMN[j.fam]}</b></div><div><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Where</span><b>${j.wp==="remote"?"Remote":j.wp==="hybrid"?"Hybrid":"Onsite"}</b></div><div><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Pay</span><b>${esc(j.pay||"Not listed")}</b></div>${(()=>{const h=h1bOn()&&h1b(j);if(!h)return"";const l=h1bLab(h);return `<div class="h1bd"><span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/></svg>H1B</span><b class="${l[2]}">${h1bBars(h,"tile")}${l[2]==="no"?"None":l[1]}</b></div>`})()}</div>
     <div class="jbfit"><div class="jbfh"><h4>${j.m>=60?"Why this fits you":"Why it's a stretch"}</h4><span class="jbscore ${jbTone(j.m)}"><b>${j.m}%</b><span>match</span></span></div><ul>${w.good.map(x=>`<li>${esc(x)}</li>`).join("")||`<li>Matches the role and level you set in your profile</li>`}${w.miss?`<li class="miss">${esc(w.miss)}</li>`:""}</ul></div>
     ${h1bCard(j)}
     ${j.sk.length?`<div class="jbsk">${j.sk.slice(0,10).map(s=>`<span class="${JB.me&&(JB.me.skills.has(s)||JB.me.ar[s])?"have":""}">${esc(s)}</span>`).join("")}</div>`:""}
@@ -5081,8 +5086,8 @@ function renderJobs(){const M=$("#main");jbLoad();
     <form class="jbsbar" id="jbForm"><label class="in q">${svg(JI.search)}<input id="jbQ" value="${esc(JB.q)}" placeholder="Role, skill or company" aria-label="Search jobs"></label><label class="in l">${svg(JI.pin)}<input id="jbL" value="${esc(JB.loc)}" placeholder="City, or Remote" list="jbCities" aria-label="Location"></label><datalist id="jbCities"><option value="Remote">${jbCities().map(c=>`<option value="${esc(c)}">`).join("")}</datalist><button class="go" type="submit">Search</button></form>
     <div class="jbfl">${chips(JB_FAM,"fam")}<span class="sep"></span>${chips(JB_LVL,"lvl")}<span class="sep"></span>${chips(JB_WP,"wp",true)}<span class="sep"></span>
       <label class="ch sel"><select id="jbDays" aria-label="Posted within"><option value="0">Any time</option><option value="1" ${JB.days==1?"selected":""}>Past 24 hours</option><option value="3" ${JB.days==3?"selected":""}>Past 3 days</option><option value="7" ${JB.days==7?"selected":""}>Past week</option><option value="30" ${JB.days==30?"selected":""}>Past month</option></select></label>
-      ${(()=>{const me=JB.me||jbMe();return me.locs.length||me.ctry.size?`<button class="ch ${JB.here!==false?"on":""}" data-act="jbhere" title="Only jobs in the cities and countries you picked, plus remote if you picked it">${svg(JI.pin)}Your places</button>`:""})()}${JB.h1b?`<button class="ch ${JB.h1bOnly?"on":""}" data-act="jbh1bf" title="Companies with a solid H1B filing history for this kind of role">${svg('<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/>')}Sponsors H1B</button>`:""}<button class="ch ${JB.saved?"on":""}" data-act="jbsavedf">${svg(JI.star)}Saved</button><button class="ch ${JB.applied?"on":""}" data-act="jbappf">${svg(JI.check)}Applied${jbApplied().size?` · ${jbApplied().size}`:""}</button></div>
-    <div class="jbres"><div class="jblist"><div class="lh"><span>${list.length.toLocaleString()} ${list.length===1?"job":"jobs"}</span><label>Sort <select id="jbSort"><option value="match">Best match</option><option value="new" ${JB.sort==="new"?"selected":""}>Newest</option><option value="pop" ${JB.sort==="pop"?"selected":""}>Most applied</option>${JB.h1b?`<option value="h1b" ${JB.sort==="h1b"?"selected":""}>H1B chance</option>`:""}</select></label></div>
+      ${(()=>{const me=JB.me||jbMe();return me.locs.length||me.ctry.size?`<button class="ch ${JB.here!==false?"on":""}" data-act="jbhere" title="Only jobs in the cities and countries you picked, plus remote if you picked it">${svg(JI.pin)}Your places</button>`:""})()}${JB.h1b&&h1bOn()?`<button class="ch ${JB.h1bOnly?"on":""}" data-act="jbh1bf" title="Companies with a solid H1B filing history for this kind of role">${svg('<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/>')}Sponsors H1B</button>`:""}<button class="ch ${JB.saved?"on":""}" data-act="jbsavedf">${svg(JI.star)}Saved</button><button class="ch ${JB.applied?"on":""}" data-act="jbappf">${svg(JI.check)}Applied${jbApplied().size?` · ${jbApplied().size}`:""}</button></div>
+    <div class="jbres"><div class="jblist"><div class="lh"><span>${list.length.toLocaleString()} ${list.length===1?"job":"jobs"}</span><label>Sort <select id="jbSort"><option value="match">Best match</option><option value="new" ${JB.sort==="new"?"selected":""}>Newest</option><option value="pop" ${JB.sort==="pop"?"selected":""}>Most applied</option>${JB.h1b&&h1bOn()?`<option value="h1b" ${JB.sort==="h1b"?"selected":""}>H1B chance</option>`:""}</select></label></div>
       ${list.slice(0,JB.show).map(j=>jbRow(j,j.i===JB.sel)).join("")||`<div class="jbnone"><b>No jobs match these filters</b><span>Try a wider location or fewer filters.</span><button class="btn line" data-act="jbclear">Clear filters</button></div>`}
       ${list.length>JB.show?`<button class="jbmore" data-act="jbmore">Show more (${(list.length-JB.show).toLocaleString()} left)</button>`:""}</div>
       ${jbDetail(sel)}</div>
@@ -5153,7 +5158,8 @@ function obRender(){const o=S.ob;if(!o)return;let el=$("#obWrap");if(!el){el=doc
     ${o.locs.length?`<div class="obline">${o.locs.map(l=>`<span class="obchip on">${esc(l)}<button type="button" data-ob="unloc" data-v="${esc(l)}" aria-label="Remove ${esc(l)}">×</button></span>`).join("")}</div>`:""}
     <div class="obline"><span>Popular</span>${OB_CITIES.filter(c=>c!=="Remote"&&!o.locs.includes(c)).map(c=>chip(false,"loc",c,c)).join("")}</div>
     <div class="obseg">${["Remote","Hybrid","Onsite"].map(w=>chip(o.wp.includes(w),"wp",w,w)).join("")}</div>
-    <small class="obnote">Pay and sponsorship can be added later in Profile.</small>`;
+    <div class="obline"><span>Need H1B sponsorship?</span>${chip(o.sp===true,"sp","1","Yes")}${chip(o.sp===false,"sp","0","No")}</div>
+    <small class="obnote">If you need H1B, we show how likely each company is to sponsor you. Pay can be added later in Profile.</small>`;
   if(st===4){const f=o.fields[0]||"your field",cities=o.locs.length?o.locs.join(" and "):"your area";
     body=`<h1 class="obh">You're in. <span class="obg">Here's your day.</span></h1><p class="obp">Answer the drill to start your streak and lift your match scores.</p>
     <button type="button" class="obdrill" data-ob="today"><span class="k">DAILY DRILL · ${esc(f.toUpperCase())}</span><b>Today's question is waiting for you</b><small>One question · +10 points</small></button>
@@ -5177,7 +5183,7 @@ async function obSave(light){const o=S.ob,D=JSON.parse(JSON.stringify(S.me||{}))
   if(!light){const titles=[],roles=[];o.fields.forEach(t=>{const F=OB_FIELDS.find(x=>x[0]===t);if(!F)return;F[2].forEach(x=>{if(!titles.includes(x))titles.push(x)});if(!roles.includes(F[1]))roles.push(F[1])});
     D.titles=[...new Set([...(D.titles||[]),...titles])];D.roles=[...new Set([...(D.roles||[]),...roles])];D.fields=o.fields.slice();
     const y=OB_YRS.find(x=>x[0]===o.yrs);if(y&&!(D.exp||[]).length)D.yrs=y[1];D.student=o.yrs==="Student";
-    const L=o.locs.filter(l=>l!=="Remote");D.locs=[...new Set(L)];D.remote=o.wp.includes("Remote");D.wp=o.wp.slice()}
+    const L=o.locs.filter(l=>l!=="Remote");D.locs=[...new Set(L)];D.remote=o.wp.includes("Remote");D.wp=o.wp.slice();if(o.sp!=null)D.sponsor=o.sp}
   try{await API.saveSeeker(D);const extra={onboarded_at:new Date().toISOString()};if(o.dob)extra.birthdate=o.dob;
     if(sb&&S.user)await sb.from("paths_seekers").update(extra).eq("user_id",S.user.id);D._onb=extra.onboarded_at;D._dob=o.dob;S.me=D;if(typeof JB!=="undefined")JB.me=null,JB.top=null}catch(err){toast(friendly(err));throw err}}
 function obClose(tab){const el=$("#obWrap");if(el)el.remove();document.body.classList.remove("obopen");S.ob=null;S.stab=tab||"today";render();renderTop();window.scrollTo(0,0)}
@@ -5208,6 +5214,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-ob]"
   if(a==="loc"){if(!o.locs.includes(v))o.locs.push(v);obRender();return}
   if(a==="unloc"){o.locs=o.locs.filter(x=>x!==v);obRender();return}
   if(a==="wp"){o.wp=o.wp.includes(v)?o.wp.filter(x=>x!==v):[...o.wp,v];obRender();return}
+  if(a==="sp"){o.sp=v==="1";obRender();return}
   if(a==="photo"){const f=await pickImage();if(!f)return;try{const blob=await prepImage(f,400,"cover");o.photo=await API.uploadImage(blob);obRender()}catch(_){toast("That photo didn't upload. Try a JPG or PNG.")}return}
   if(a==="li"){obLinkedIn();return}
   if(a==="today"){obClose("today");return}
