@@ -16,9 +16,16 @@ const RESP={};const siteOf=u=>{const h=String(u).split("/")[2]||"";return /mywor
 const tick=(u,k)=>{const s=siteOf(u),t=RESP[s]=RESP[s]||{};t[k]=(t[k]||0)+1};
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 // one call, retried when the site says slow down (429) or has a hiccup (5xx, timeout), with a growing pause
-async function getJSON(url,opt={},ms=25000){for(let k=0;k<3;k++){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+// at most a few requests at once per site, so boards stop answering 429 (too many requests)
+const HOSTCAP={"boards-api.greenhouse.io":10,"api.lever.co":4,"api.ashbyhq.com":6,"api.smartrecruiters.com":8};const hostN={},hostQ={};
+function hostKey(url){let h="";try{h=new URL(url).hostname}catch{};return h}
+function hostCap(h){return HOSTCAP[h]||(/myworkdayjobs\.com$|oraclecloud\.com$/.test(h)?3:12)}
+async function hostTake(h){const cap=hostCap(h);while((hostN[h]||0)>=cap)await new Promise(r=>(hostQ[h]=hostQ[h]||[]).push(r));hostN[h]=(hostN[h]||0)+1}
+function hostGive(h){hostN[h]--;const q=hostQ[h];if(q&&q.length)q.shift()()}
+async function getJSON(url,opt={},ms=25000){const h=hostKey(url);await hostTake(h);try{return await getJSON1(url,opt,ms)}finally{hostGive(h)}}
+async function getJSON1(url,opt={},ms=25000){for(let k=0;k<5;k++){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
   try{const r=await fetch(url,{...opt,headers:{...UA,...(opt.headers||{})},signal:c.signal});tick(url,r.status);
-    if(r.status===429||r.status>=500){if(k<2&&Date.now()<DEADLINE){await nap((k+1)*(r.status===429?5000:2000));continue}return null}
+    if(r.status===429||r.status>=500){if(k<4&&Date.now()<DEADLINE){const ra=+r.headers.get("retry-after");await nap(r.status===429?Math.min(60000,(ra>0?ra*1000:0)||(k+1)*6000):(k+1)*2000);continue}return null}
     if(!r.ok)return null;return await r.json()}
   catch(e){tick(url,e&&e.name==="AbortError"?"timeout":"error");if(k<1&&Date.now()<DEADLINE){await nap(1500);continue}return null}finally{clearTimeout(t)}}return null}
 async function pool(items,n,fn,dl=DEADLINE){const out=[];let i=0;await Promise.all(Array.from({length:n},async()=>{while(i<items.length&&Date.now()<dl){const k=i++;try{out[k]=await fn(items[k])}catch{out[k]=null}}}));return out}
@@ -223,14 +230,15 @@ export function pack(raw){const now=Date.now();const seen=new Set();const cos=[]
   for(const r of raw){if(!r||!r.t||!r.url||!r.co)continue;const co=String(r.co).trim();const t=strip(r.t).slice(0,120);if(!co||!t)continue;
     if(!corporate(t,r.dept))continue;const uk=urlKey(r.url),k=(co+"|"+t+"|"+(r.loc||"")).toLowerCase();if(seen.has(uk)||seen.has(k))continue;seen.add(uk);seen.add(k);
     const at=r.at?Date.parse(r.at):NaN;if(!isNaN(at)&&now-at>1000*86400*120)continue; // skip roles older than 4 months
-    const txt=r.txt||"";const fam=family(t,r.dept);let lv=level(t);const hl=r.lvl||HINT.get(uk);if(hl==="entry_level"&&lv!=="intern")lv="entry";if(hl==="internship")lv="intern";if(r.lvl==="entry_level"&&lv!=="intern")lv="entry";if(r.lvl==="internship")lv="intern";
+    const txt=r.txt||"";const fam=family(t,r.dept);if(fam==="other")continue; // hotel, store, clinic and plant floor roles: not what members look for
+    let lv=level(t);const hl=r.lvl||HINT.get(uk);if(hl==="entry_level"&&lv!=="intern")lv="entry";if(hl==="internship")lv="intern";if(r.lvl==="entry_level"&&lv!=="intern")lv="entry";if(r.lvl==="internship")lv="intern";
     const p=r.pay||pay(txt);if(!(co in coIx)){coIx[co]=cos.length;cos.push(co);doms.push(domainOf(r.tok||"",r.url,co))}if(r.logo&&!LOGO[co])LOGO[co]=r.logo
     const loc=(r.loc||"").replace(/\s+/g," ").trim().slice(0,90);if(!(loc in locIx)){locIx[loc]=locs.length;locs.push(loc)}
     const cut=r.url.lastIndexOf("/")+1,pre=r.url.slice(0,cut);if(!(pre in preIx)){preIx[pre]=pres.length;pres.push(pre)}
     let si=0;if(r.src){si=srcs.indexOf(r.src);if(si<0){si=srcs.length;srcs.push(r.src)}}
     rows.push([coIx[co],t,locIx[loc],FAMS.indexOf(fam),LVS.indexOf(lv[0]),"rho".indexOf(workplace(loc,r.wp)[0]),isNaN(at)?0:Math.round(at/864e5),[preIx[pre],r.url.slice(cut)],p,(r.skp?[...new Set([...skillsOf(t+" "+txt),...r.skp])]:skillsOf(t+" "+txt)),(r.yp!=null&&!(minYears(txt)>0)?r.yp:minYears(txt)),si,snippet(txt)])}
   // keep every intern, entry and 2 to 4 year role first, then US, then the newest senior roles
-  const today=Math.round(now/864e5),score=r=>{const yrs=r[10],early=r[4]<=1||(r[4]===2&&(yrs<0||yrs<=4));return(BR[r[0]]?-3000:0)+(FAMS[r[3]]==="other"?500:0)+(early?0:r[4]===2?1:2)*1000+(isUS(locs[r[2]])||r[5]===0?0:1500)+Math.min(299,r[6]?today-r[6]:60)};const BR=cos.map(isBrand);
+  const today=Math.round(now/864e5),score=r=>{const yrs=r[10],early=r[4]<=1||(r[4]===2&&(yrs<0||yrs<=4));return(BR[r[0]]?-3000:0)+({eng:0,data:0,product:0,design:0,growth:300,ops:300,sales:600}[FAMS[r[3]]]??900)+(early?0:r[4]===2?1:2)*1000+(isUS(locs[r[2]])||r[5]===0?0:1500)+Math.min(299,r[6]?today-r[6]:60)};const BR=cos.map(isBrand);
   // no single company floods the board: keep each company's best PER_CO roles
   {const by={};rows.map(r=>[score(r),r]).sort((a,b)=>a[0]-b[0]).forEach(([,r])=>{(by[r[0]]=by[r[0]]||[]).push(r)});rows.length=0;Object.values(by).forEach(a=>{for(const r of a.slice(0,BR[a[0][0]]?BRAND_CO:PER_CO))rows.push(r)})}
   let keep=rows;if(rows.length>MAX_JOBS)keep=rows.map(r=>[score(r),r]).sort((a,b)=>a[0]-b[0]).slice(0,MAX_JOBS).map(x=>x[1]);
