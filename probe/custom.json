@@ -1,0 +1,105 @@
+[
+ {
+  "name": "tesla state",
+  "url": "https://www.tesla.com/cua-api/apps/careers/state",
+  "status": 403,
+  "len": 407,
+  "head": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;tesla&#46;com&#47;cua&#45;api&#47;apps&#47;careers&#47;state\" on this server.<P> Reference&#32;&#35;18&#46;a6bdc17&#46;1798240757&#46;2afee8b3 <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;a6bdc17&#46;1798240757&#46;2afee8b3</P> </BODY> <"
+ },
+ {
+  "name": "tesla search",
+  "url": "https://www.tesla.com/cua-api/careers/search?query=&location=&department=&type=&site=US&limit=10",
+  "status": 403,
+  "len": 404,
+  "head": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;tesla&#46;com&#47;cua&#45;api&#47;careers&#47;search&#63;\" on this server.<P> Reference&#32;&#35;18&#46;a6bdc17&#46;1798240757&#46;2afee8af <P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;a6bdc17&#46;1798240757&#46;2afee8af</P> </BODY> </HT"
+ },
+ {
+  "name": "meta graphql page",
+  "url": "https://www.metacareers.com/jobs",
+  "status": 200,
+  "len": 964412,
+  "head": "<!DOCTYPE html><html id=\"facebook\" class=\"_9dls _9t1d\" lang=\"en\" dir=\"ltr\"><head><link data-default-icon=\"https://static.xx.fbcdn.net/rsrc.php/y3/r/iUyd7C5uqWN.webp\" rel=\"shortcut icon\" href=\"https://static.xx.fbcdn.net/rsrc.php/y3/r/iUyd7C5uqWN.webp\" /><meta name=\"bingbot\" content=\"noarchive\" /><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=2,shrink-to-fit=no\" /><"
+ },
+ {
+  "name": "meta jobsearch",
+  "url": "https://www.metacareers.com/graphql",
+  "status": 400,
+  "len": 1558,
+  "head": "<?xml version=\"1.0\"?> <!DOCTYPE html> <html lang=\"en\" id=\"facebook\"> <head> <title>Error</title> <meta charset=\"utf-8\"/> <meta http-equiv=\"Cache-Control\" content=\"no-cache\"/> <meta name=\"robots\" content=\"noindex,nofollow\"/> <style> html, body { color: #333; font-family: 'Lucida Grande', 'Tahoma', 'Verdana', 'Arial', sans-serif; margin: 0; padding: 0; text-align: center;"
+ },
+ {
+  "name": "microsoft pcsx",
+  "url": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=United%20States&start=0&num=10",
+  "status": 200,
+  "len": 21986,
+  "head": "{\"status\": 200, \"error\": {\"message\": \"\", \"body\": \"\"}, \"data\": {\"positions\": [{\"id\": 1970393557149714, \"displayJobId\": \"200072154\", \"name\": \"Director Partner Development, Global Systems Integrators\", \"locations\": [\"United States, Multiple Locations, Multiple Locations\"], \"standardizedLocations\": [\"US\"], \"postedTs\": 1798140633, \"solrScore\": null, \"stars\": 0, \"department\": \"Partner Development Manage"
+ },
+ {
+  "name": "microsoft apply v2",
+  "url": "https://apply.careers.microsoft.com/api/apply/v2/jobs?domain=microsoft.com&start=0&num=10&location=United%20States",
+  "status": 403,
+  "len": 39,
+  "head": "{\"message\": \"Not authorized for PCSX\"} "
+ },
+ {
+  "name": "microsoft gcs",
+  "url": "https://gcsservices.careers.microsoft.com/search/api/v1/search?lc=United%20States&l=en_us&pg=1&pgSz=20&o=Recent",
+  "err": "TypeError: fetch failed"
+ },
+ {
+  "name": "servicenow sr",
+  "url": "https://api.smartrecruiters.com/v1/companies/ServiceNow/postings?limit=1",
+  "status": 200,
+  "len": 2242,
+  "head": "{\"offset\":0,\"limit\":1,\"totalFound\":1,\"content\":[{\"id\":\"744000166210849\",\"name\":\"Enterprise Sales Associate\",\"uuid\":\"037701bc-f56b-4982-987e-a2e96fcf10a6\",\"jobAdId\":\"b5bbfb50-caa4-4760-aec2-687a434b9324\",\"defaultJobAd\":true,\"refNumber\":\"JB0078141\",\"company\":{\"identifier\":\"ServiceNow\",\"name\":\"ServiceNow\"},\"releasedDate\":\"2026-12-09T11:55:53.385Z\",\"location\":{\"city\":\"Milan\",\"country\":\"it\",\"address\":\""
+ },
+ {
+  "name": "spotify lever",
+  "url": "https://api.lever.co/v0/postings/spotify?mode=json&limit=1",
+  "status": 200,
+  "len": 2,
+  "head": "[]"
+ },
+ {
+  "name": "shopify",
+  "url": "https://www.shopify.com/careers/search.json",
+  "status": 404,
+  "len": 21308,
+  "head": "<!DOCTYPE html><html lang=\"en\"><head><title>404 - Page Not Found | Shopify Careers</title><meta charset=\"utf-8\" /><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" /><meta name=\"robots\" content=\"noindex, nofollow\" /><meta name=\"description\" content=\"Careers at Shopify. Find a Remote Job at Shopify and Work from Anywhere in the World. Check our Engineering roles and Remote Work opp"
+ },
+ {
+  "name": "visa sr",
+  "url": "https://api.smartrecruiters.com/v1/companies/Visa/postings?limit=1",
+  "status": 200,
+  "len": 50,
+  "head": "{\"offset\":0,\"limit\":1,\"totalFound\":0,\"content\":[]}"
+ },
+ {
+  "name": "jpmc oracle",
+  "url": "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_1001,limit=5,offset=0",
+  "status": 302,
+  "len": 831,
+  "head": "<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=windows-1252\"><meta name=\"description\" content=\"____This_pod_is_enabled_currently____\"><title>Unplanned Outage</title></head><body><div style=\"margin: 60px 0px; padding: 50px 50px; border: 1px solid #d6dfe6; background: #fff; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; min-hei"
+ },
+ {
+  "name": "ibm",
+  "url": "https://www-api.ibm.com/search/api/v2",
+  "status": 200,
+  "len": 782,
+  "head": "{\"took\":20,\"timed_out\":false,\"_shards\":{\"total\":20,\"successful\":20,\"skipped\":0,\"failed\":0},\"hits\":{\"total\":{\"value\":5263,\"relation\":\"eq\"},\"max_score\":0,\"hits\":[{\"_index\":\"genesis-prod-1788036777996\",\"_id\":\"af95b65035005bc3c5fb02470d464c5e427a136f5448183148a515ef44950311\",\"_score\":0},{\"_index\":\"genesis-prod-1788036777996\",\"_id\":\"0bb99746d311fa664c8a12de91b6c4de62941683a505b57012f2b111504946ba\",\"_sc"
+ },
+ {
+  "name": "uber",
+  "url": "https://www.uber.com/api/loadSearchJobsResults?localeCode=en",
+  "status": 404,
+  "len": 116,
+  "head": "{\"status\":\"failure\",\"data\":{\"message\":\"Missing RPC handler for loadSearchJobsResults\",\"code\":\"ERR_MISSING_HANDLER\"}}"
+ },
+ {
+  "name": "google",
+  "url": "https://www.google.com/about/careers/applications/jobs/results?page=1",
+  "status": 200,
+  "len": 1434505,
+  "head": "<!doctype html><html lang=\"en-US\" dir=\"ltr\"><head><base href=\"https://www.google.com/about/careers/applications/\"><link rel=\"preconnect\" href=\"//www.gstatic.com\"><meta name=\"referrer\" content=\"origin\"><script nonce=\"eis5WkiVBdnBH1oG94pDpg\">window['ppConfig'] = {productName: 'HiringCportalFrontendUi', deleteIsEnforced: true , sealIsEnforced: true , heartbeatRate: 0.5 , periodicReportingRateMilli"
+ }
+]

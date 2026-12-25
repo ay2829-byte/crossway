@@ -1,0 +1,1027 @@
+{
+ "Broadcom": [],
+ "Snap": [],
+ "ByteDance": [
+  {
+   "ats": "sr",
+   "tok": "bytedance",
+   "n": 2,
+   "label": "bytedance"
+  }
+ ],
+ "Spotify": [],
+ "Workday": [],
+ "eBay": [],
+ "VMware": [],
+ "HP": [
+  {
+   "ats": "gh",
+   "tok": "hp",
+   "n": 26,
+   "label": "HP",
+   "us": 14
+  }
+ ],
+ "X": [],
+ "ServiceNow": [
+  {
+   "ats": "sr",
+   "tok": "servicenow",
+   "n": 1,
+   "label": "ServiceNow"
+  }
+ ],
+ "Lam Research": [],
+ "Applied Materials": [
+  {
+   "ats": "as",
+   "tok": "applied",
+   "n": 239
+  }
+ ],
+ "Booking Holdings": [],
+ "Electronic Arts": [],
+ "Shopify": [],
+ "Anysphere": [],
+ "xAI": [],
+ "Hugging Face": [],
+ "Character.AI": [],
+ "Replit": [
+  {
+   "ats": "as",
+   "tok": "replit",
+   "n": 31
+  }
+ ],
+ "Hebbia": [],
+ "Abridge": [
+  {
+   "ats": "as",
+   "tok": "abridge",
+   "n": 37
+  }
+ ],
+ "Fireworks AI": [
+  {
+   "ats": "as",
+   "tok": "fireworks",
+   "n": 101
+  }
+ ],
+ "Pinecone": [
+  {
+   "ats": "as",
+   "tok": "pinecone",
+   "n": 10
+  }
+ ],
+ "CoreWeave": [
+  {
+   "ats": "gh",
+   "tok": "coreweave",
+   "n": 332,
+   "label": "CoreWeave",
+   "us": 321
+  }
+ ],
+ "Weights & Biases": [],
+ "Groq": [],
+ "SambaNova": [],
+ "Lambda": [
+  {
+   "ats": "as",
+   "tok": "lambda",
+   "n": 116
+  }
+ ],
+ "AMD": [],
+ "Cerebras": [
+  {
+   "ats": "as",
+   "tok": "cerebras",
+   "n": 109
+  }
+ ],
+ "DataRobot": [],
+ "C3.ai": [],
+ "Physical Intelligence": [
+  {
+   "ats": "as",
+   "tok": "physicalintelligence",
+   "n": 40
+  }
+ ],
+ "Poolside": [
+  {
+   "ats": "as",
+   "tok": "poolside",
+   "n": 3
+  }
+ ],
+ "Intuit": [],
+ "Snorkel AI": [
+  {
+   "ats": "gh",
+   "tok": "snorkelai",
+   "n": 40,
+   "label": "Snorkel AI",
+   "us": 40
+  }
+ ],
+ "Codeium": [],
+ "Sourcegraph": [],
+ "Supabase": [
+  {
+   "ats": "as",
+   "tok": "supabase",
+   "n": 78
+  }
+ ],
+ "Klarna": [],
+ "Deel": [],
+ "Wealthfront": [
+  {
+   "ats": "lv",
+   "tok": "wealthfront",
+   "n": 12,
+   "label": "Engineering - Backend"
+  }
+ ],
+ "Marqeta": [],
+ "Autodesk": [],
+ "Labelbox": [
+  {
+   "ats": "gh",
+   "tok": "labelbox",
+   "n": 14,
+   "label": "Labelbox",
+   "us": 3
+  }
+ ],
+ "Betterment": [
+  {
+   "ats": "gh",
+   "tok": "betterment",
+   "n": 14,
+   "label": "Betterment",
+   "us": 0
+  }
+ ],
+ "Acorns": [
+  {
+   "ats": "as",
+   "tok": "acorns",
+   "n": 8
+  }
+ ],
+ "Skild AI": [],
+ "Rippling": [],
+ "Revolut": [],
+ "Bill.com": [
+  {
+   "ats": "gh",
+   "tok": "billcom",
+   "n": 41,
+   "label": "BILL",
+   "us": 41
+  }
+ ],
+ "Kraken": [],
+ "Circle": [
+  {
+   "ats": "as",
+   "tok": "circle",
+   "n": 4
+  }
+ ],
+ "Runway": [
+  {
+   "ats": "as",
+   "tok": "runway",
+   "n": 3
+  }
+ ],
+ "Chainalysis": [],
+ "Anchorage Digital": [
+  {
+   "ats": "lv",
+   "tok": "anchorage",
+   "n": 9,
+   "label": "For Banks"
+  }
+ ],
+ "Paxos": [
+  {
+   "ats": "as",
+   "tok": "paxos",
+   "n": 23
+  }
+ ],
+ "Gemini": [
+  {
+   "ats": "gh",
+   "tok": "gemini",
+   "n": 5,
+   "label": "Gemini",
+   "us": 4
+  }
+ ],
+ "Unit": [
+  {
+   "ats": "as",
+   "tok": "unit",
+   "n": 1
+  }
+ ],
+ "Modern Treasury": [
+  {
+   "ats": "as",
+   "tok": "moderntreasury",
+   "n": 4
+  },
+  {
+   "ats": "gh",
+   "tok": "modern",
+   "n": 1,
+   "label": "Modern Auto Body, Powered by VIVE",
+   "us": 0
+  }
+ ],
+ "Alloy": [
+  {
+   "ats": "gh",
+   "tok": "alloy",
+   "n": 28,
+   "label": "Alloy",
+   "us": 10
+  },
+  {
+   "ats": "lv",
+   "tok": "alloy",
+   "n": 4,
+   "label": "Engineering"
+  }
+ ],
+ "Fireblocks": [
+  {
+   "ats": "gh",
+   "tok": "fireblocks",
+   "n": 37,
+   "label": "Fireblocks",
+   "us": 3
+  }
+ ],
+ "Persona": [
+  {
+   "ats": "as",
+   "tok": "persona",
+   "n": 9
+  }
+ ],
+ "Upstart": [
+  {
+   "ats": "gh",
+   "tok": "upstart",
+   "n": 55,
+   "label": "Upstart",
+   "us": 55
+  }
+ ],
+ "Melio": [],
+ "Socure": [
+  {
+   "ats": "as",
+   "tok": "socure",
+   "n": 68
+  },
+  {
+   "ats": "sr",
+   "tok": "socure",
+   "n": 1,
+   "label": "Socure"
+  }
+ ],
+ "Sardine": [
+  {
+   "ats": "as",
+   "tok": "sardine",
+   "n": 36
+  }
+ ],
+ "Airwallex": [
+  {
+   "ats": "as",
+   "tok": "airwallex",
+   "n": 526
+  }
+ ],
+ "Remitly": [],
+ "Checkr": [
+  {
+   "ats": "gh",
+   "tok": "checkr",
+   "n": 33,
+   "label": "Checkr",
+   "us": 33
+  }
+ ],
+ "FIS": [],
+ "Wells Fargo": [],
+ "Citi": [],
+ "Deutsche Bank": [],
+ "HSBC": [],
+ "Discover": [],
+ "Vanguard": [],
+ "Moelis": [],
+ "Evercore": [],
+ "UBS": [],
+ "Tipalti": [],
+ "Global Payments": [],
+ "Lazard": [],
+ "Charles Schwab": [],
+ "Houlihan Lokey": [],
+ "Blackstone": [],
+ "Apollo": [
+  {
+   "ats": "as",
+   "tok": "apollo",
+   "n": 28
+  }
+ ],
+ "Carlyle": [],
+ "Bain Capital": [],
+ "Centerview Partners": [],
+ "PJT Partners": [],
+ "Citadel": [],
+ "KKR": [],
+ "Two Sigma": [],
+ "TPG": [],
+ "Hudson River Trading": [],
+ "Jump Trading": [
+  {
+   "ats": "as",
+   "tok": "jump",
+   "n": 3
+  }
+ ],
+ "SIG": [],
+ "Five Rings": [],
+ "Bridgewater": [],
+ "Optiver": [],
+ "AQR": [],
+ "Millennium": [],
+ "D. E. Shaw": [],
+ "Tower Research": [],
+ "Virtu": [],
+ "Akuna Capital": [],
+ "Truist": [],
+ "TD": [],
+ "Synchrony": [],
+ "Renaissance Technologies": [],
+ "Chicago Trading Company": [],
+ "Intercontinental Exchange": [],
+ "US Bancorp": [],
+ "S&P Global": [],
+ "Moody's": [],
+ "Bloomberg": [],
+ "McKinsey": [],
+ "BCG": [],
+ "Deloitte": [],
+ "EY": [],
+ "MSCI": [],
+ "Bain": [],
+ "KPMG": [],
+ "Oliver Wyman": [
+  {
+   "ats": "lv",
+   "tok": "oliverwyman",
+   "n": 2,
+   "label": "Sales"
+  }
+ ],
+ "Kearney": [],
+ "Alvarez & Marsal": [],
+ "Booz Allen": [],
+ "ZS": [],
+ "Capgemini": [],
+ "L.E.K. Consulting": [],
+ "Slalom": [],
+ "Cornerstone Research": [
+  {
+   "ats": "gh",
+   "tok": "cornerstone",
+   "n": 2,
+   "label": "Cornerstone Child Development Center",
+   "us": 0
+  }
+ ],
+ "Analysis Group": [],
+ "BDO": [],
+ "RSM": [],
+ "GitHub": [],
+ "Wiz": [
+  {
+   "ats": "gh",
+   "tok": "wizinc",
+   "n": 80,
+   "label": "Wiz, Inc.",
+   "us": 33
+  }
+ ],
+ "HubSpot": [
+  {
+   "ats": "gh",
+   "tok": "hubspotjobs",
+   "n": 33,
+   "label": "HubSpot",
+   "us": 5
+  }
+ ],
+ "Atlassian": [],
+ "SentinelOne": [],
+ "Cohesity": [],
+ "Confluent": [],
+ "Splunk": [],
+ "Netskope": [
+  {
+   "ats": "gh",
+   "tok": "netskope",
+   "n": 132,
+   "label": "Netskope",
+   "us": 48
+  },
+  {
+   "ats": "sr",
+   "tok": "netskope",
+   "n": 8,
+   "label": "Netskope"
+  }
+ ],
+ "HashiCorp": [],
+ "Dynatrace": [],
+ "Monday.com": [],
+ "New Relic": [
+  {
+   "ats": "gh",
+   "tok": "newrelic",
+   "n": 34,
+   "label": "New Relic",
+   "us": 12
+  },
+  {
+   "ats": "sr",
+   "tok": "newrelic",
+   "n": 3,
+   "label": "New Relic"
+  },
+  {
+   "ats": "gh",
+   "tok": "new",
+   "n": 1,
+   "label": "Sonja Inc.  ",
+   "us": 0
+  }
+ ],
+ "Canva": [
+  {
+   "ats": "sr",
+   "tok": "canva",
+   "n": 30,
+   "label": "Canva"
+  }
+ ],
+ "Miro": [],
+ "Zapier": [
+  {
+   "ats": "as",
+   "tok": "zapier",
+   "n": 2
+  }
+ ],
+ "Retool": [],
+ "Linear": [
+  {
+   "ats": "as",
+   "tok": "linear",
+   "n": 30
+  }
+ ],
+ "Intercom": [
+  {
+   "ats": "gh",
+   "tok": "intercom",
+   "n": 168,
+   "label": "Fin",
+   "us": 5
+  }
+ ],
+ "DocuSign": [],
+ "Gong": [
+  {
+   "ats": "sr",
+   "tok": "gong",
+   "n": 7,
+   "label": "GONG!"
+  }
+ ],
+ "Iterable": [
+  {
+   "ats": "as",
+   "tok": "iterable",
+   "n": 23
+  }
+ ],
+ "Outreach": [
+  {
+   "ats": "lv",
+   "tok": "outreach",
+   "n": 14,
+   "label": "Account Executives"
+  }
+ ],
+ "Salesloft": [
+  {
+   "ats": "gh",
+   "tok": "salesloft",
+   "n": 18,
+   "label": "Salesloft",
+   "us": 8
+  }
+ ],
+ "Airtable": [
+  {
+   "ats": "gh",
+   "tok": "airtable",
+   "n": 10,
+   "label": "Airtable",
+   "us": 7
+  }
+ ],
+ "dbt Labs": [],
+ "Mixpanel": [
+  {
+   "ats": "gh",
+   "tok": "mixpanel",
+   "n": 42,
+   "label": "Mixpanel",
+   "us": 29
+  }
+ ],
+ "Amplitude": [
+  {
+   "ats": "as",
+   "tok": "amplitude",
+   "n": 47
+  }
+ ],
+ "Starburst": [
+  {
+   "ats": "gh",
+   "tok": "starburst",
+   "n": 29,
+   "label": "Starburst",
+   "us": 22
+  }
+ ],
+ "ThoughtSpot": [],
+ "Sigma Computing": [
+  {
+   "ats": "gh",
+   "tok": "sigmacomputing",
+   "n": 79,
+   "label": "Sigma Computing",
+   "us": 68
+  }
+ ],
+ "Alteryx": [],
+ "ZoomInfo": [
+  {
+   "ats": "gh",
+   "tok": "zoominfo",
+   "n": 76,
+   "label": "ZoomInfo Technologies LLC",
+   "us": 56
+  }
+ ],
+ "Workiva": [],
+ "Grammarly": [],
+ "Squarespace": [
+  {
+   "ats": "gh",
+   "tok": "squarespace",
+   "n": 28,
+   "label": "Squarespace",
+   "us": 1
+  }
+ ],
+ "Calendly": [
+  {
+   "ats": "gh",
+   "tok": "calendly",
+   "n": 2,
+   "label": "Calendly",
+   "us": 2
+  }
+ ],
+ "Snyk": [
+  {
+   "ats": "as",
+   "tok": "snyk",
+   "n": 38
+  }
+ ],
+ "1Password": [
+  {
+   "ats": "as",
+   "tok": "1password",
+   "n": 61
+  }
+ ],
+ "Tanium": [
+  {
+   "ats": "gh",
+   "tok": "tanium",
+   "n": 70,
+   "label": "Tanium",
+   "us": 57
+  }
+ ],
+ "UiPath": [
+  {
+   "ats": "as",
+   "tok": "uipath",
+   "n": 105
+  }
+ ],
+ "Lattice": [
+  {
+   "ats": "gh",
+   "tok": "lattice",
+   "n": 14,
+   "label": "Lattice",
+   "us": 14
+  }
+ ],
+ "Vanta": [
+  {
+   "ats": "as",
+   "tok": "vanta",
+   "n": 37
+  }
+ ],
+ "Drata": [
+  {
+   "ats": "as",
+   "tok": "drata",
+   "n": 7
+  }
+ ],
+ "Greenhouse": [
+  {
+   "ats": "gh",
+   "tok": "greenhouse",
+   "n": 23,
+   "label": "Greenhouse",
+   "us": 9
+  }
+ ],
+ "Workato": [
+  {
+   "ats": "gh",
+   "tok": "workato",
+   "n": 37,
+   "label": "Workato",
+   "us": 0
+  },
+  {
+   "ats": "sr",
+   "tok": "workato",
+   "n": 6,
+   "label": "Workato"
+  }
+ ],
+ "Seismic": [],
+ "Clari": [],
+ "Sprinklr": [],
+ "Ashby": [
+  {
+   "ats": "as",
+   "tok": "ashby",
+   "n": 57
+  }
+ ],
+ "Medallia": [],
+ "Guidewire": [],
+ "JFrog": [
+  {
+   "ats": "gh",
+   "tok": "jfrog",
+   "n": 85,
+   "label": "JFrog",
+   "us": 14
+  }
+ ],
+ "ServiceTitan": [
+  {
+   "ats": "as",
+   "tok": "servicetitan",
+   "n": 76
+  },
+  {
+   "ats": "sr",
+   "tok": "servicetitan",
+   "n": 8,
+   "label": "ServiceTitan"
+  }
+ ],
+ "Paycom": [],
+ "Epic Systems": [],
+ "Tines": [
+  {
+   "ats": "gh",
+   "tok": "tines",
+   "n": 30,
+   "label": "Tines",
+   "us": 20
+  }
+ ],
+ "ADP": [],
+ "Coupa": [
+  {
+   "ats": "lv",
+   "tok": "coupa",
+   "n": 41,
+   "label": "Sales International"
+  }
+ ],
+ "Highspot": [],
+ "Tyler Technologies": [],
+ "Oura": [
+  {
+   "ats": "gh",
+   "tok": "oura",
+   "n": 98,
+   "label": "ŌURA",
+   "us": 29
+  }
+ ],
+ "Wayfair": [
+  {
+   "ats": "sr",
+   "tok": "wayfair",
+   "n": 1,
+   "label": "Wayfair"
+  }
+ ],
+ "athenahealth": [],
+ "Discord": [
+  {
+   "ats": "gh",
+   "tok": "discord",
+   "n": 27,
+   "label": "Discord",
+   "us": 5
+  }
+ ],
+ "Disney": [
+  {
+   "ats": "gh",
+   "tok": "disney",
+   "n": 1,
+   "label": null,
+   "us": 0
+  }
+ ],
+ "Warner Bros. Discovery": [],
+ "Whoop": [
+  {
+   "ats": "as",
+   "tok": "whoop",
+   "n": 71
+  }
+ ],
+ "Chewy": [],
+ "Strava": [
+  {
+   "ats": "as",
+   "tok": "strava",
+   "n": 30
+  }
+ ],
+ "Warby Parker": [],
+ "Tinder": [],
+ "Match Group": [
+  {
+   "ats": "lv",
+   "tok": "matchgroup",
+   "n": 65,
+   "label": "Engineering"
+  }
+ ],
+ "StockX": [
+  {
+   "ats": "gh",
+   "tok": "stockx",
+   "n": 13,
+   "label": "StockX",
+   "us": 10
+  }
+ ],
+ "Lululemon": [],
+ "Take-Two": [],
+ "Redfin": [],
+ "Riot Games": [],
+ "Epic Games": [],
+ "Compass": [],
+ "Bumble": [],
+ "Opendoor": [],
+ "Grubhub": [],
+ "Cruise": [],
+ "Hims & Hers": [
+  {
+   "ats": "as",
+   "tok": "hims-and-hers",
+   "n": 142
+  }
+ ],
+ "Rivian": [],
+ "Yelp": [],
+ "Aurora": [],
+ "Gopuff": [
+  {
+   "ats": "lv",
+   "tok": "gopuff",
+   "n": 500,
+   "label": "Customer Experience"
+  }
+ ],
+ "Archer Aviation": [],
+ "Joby Aviation": [],
+ "Blue Origin": [
+  {
+   "ats": "lv",
+   "tok": "blue",
+   "n": 12,
+   "label": "Planned Hiring"
+  }
+ ],
+ "Firefly Aerospace": [],
+ "Northrop Grumman": [],
+ "L3Harris": [],
+ "General Dynamics": [],
+ "Nextdoor": [],
+ "Garmin": [],
+ "Siemens": [],
+ "GE Aerospace": [],
+ "Synopsys": [],
+ "Arm": [],
+ "Intuitive Surgical": [
+  {
+   "ats": "sr",
+   "tok": "intuitive",
+   "n": 842,
+   "label": "Intuitive"
+  }
+ ],
+ "Apptronik": [],
+ "Boston Scientific": [],
+ "Cadence": [],
+ "Stryker": [],
+ "Fervo Energy": [],
+ "UnitedHealth Group": [],
+ "Merck": [],
+ "Kaiser Permanente": [],
+ "Regeneron": [],
+ "Elevance Health": [],
+ "Philips": [],
+ "Johnson & Johnson": [],
+ "Boston Dynamics": [],
+ "Vertex Pharmaceuticals": [],
+ "Novartis": [],
+ "Doximity": [],
+ "Flatiron Health": [],
+ "Eli Lilly": [
+  {
+   "ats": "as",
+   "tok": "eli",
+   "n": 2
+  }
+ ],
+ "Spring Health": [],
+ "Costco": [],
+ "Home Depot": [],
+ "Lowe's": [],
+ "AstraZeneca": [],
+ "Lyra Health": [
+  {
+   "ats": "sr",
+   "tok": "lyra",
+   "n": 1,
+   "label": "Lyra"
+  },
+  {
+   "ats": "lv",
+   "tok": "lyrahealth",
+   "n": 423,
+   "label": "Provider Network Operations"
+  }
+ ],
+ "Maven Clinic": [
+  {
+   "ats": "as",
+   "tok": "maven-clinic",
+   "n": 44
+  },
+  {
+   "ats": "as",
+   "tok": "maven",
+   "n": 2
+  }
+ ],
+ "Thermo Fisher Scientific": [],
+ "Kroger": [],
+ "PepsiCo": [],
+ "Mars": [],
+ "General Mills": [],
+ "United Airlines": [],
+ "Delta Air Lines": [],
+ "Caterpillar": [
+  {
+   "ats": "sr",
+   "tok": "caterpillarinc",
+   "n": 1,
+   "label": "Caterpillar Inc"
+  }
+ ],
+ "American Airlines": [],
+ "Verizon": [],
+ "T-Mobile": [],
+ "AT&T": [],
+ "UPS": [],
+ "FedEx": [],
+ "ExxonMobil": [],
+ "Chevron": [],
+ "Liberty Mutual": [],
+ "Starbucks": [],
+ "Comcast": [],
+ "Deere": [],
+ "General Electric": [],
+ "MetLife": [],
+ "Allstate": [],
+ "Nationwide": [],
+ "Northwestern Mutual": [
+  {
+   "ats": "sr",
+   "tok": "northwesternmutual",
+   "n": 69,
+   "label": "Northwestern Mutual"
+  }
+ ],
+ "Prudential": [
+  {
+   "ats": "wd",
+   "tok": "prudential|wd3|prudential",
+   "n": 461
+  }
+ ],
+ "Cardinal Health": [],
+ "Gartner": [],
+ "Travelers": [],
+ "Juniper Networks": [],
+ "State Farm": [],
+ "Cencora": [
+  {
+   "ats": "sr",
+   "tok": "cencora",
+   "n": 4,
+   "label": "Cencora"
+  }
+ ],
+ "Progressive": [],
+ "McKesson": [],
+ "Pure Storage": [
+  {
+   "ats": "as",
+   "tok": "pure",
+   "n": 5
+  },
+  {
+   "ats": "gh",
+   "tok": "purestorage",
+   "n": 454,
+   "label": "Everpure",
+   "us": 92
+  }
+ ],
+ "Nutanix": [],
+ "Twitch": [
+  {
+   "ats": "gh",
+   "tok": "twitch",
+   "n": 46,
+   "label": "Twitch",
+   "us": 40
+  }
+ ],
+ "NetApp": []
+}
