@@ -1,38 +1,42 @@
 name: Build H1B data
 on:
   schedule:
-    - cron: "41 7 3 1,4,7,10 *"   # quarterly, after the Department of Labor posts new filings
+    - cron: "41 9 * * *"   # daily; each run refreshes the companies that are missing or over 90 days old
   workflow_dispatch: {}
   push:
     branches: [h1b-build]
     paths: [h1b/**, .github/workflows/h1b.yml]
 permissions:
   contents: write
+concurrency: h1b-data
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Build
+      - name: Load the jobs list and the last H1B data
         run: |
-          pip install python-calamine==0.8.2
-          node h1b/roles-dump.mjs roles.json
-          mkdir -p out
-          python h1b/build.py roles.json out/h1b.json
+          mkdir -p jobs out
+          git fetch --depth 1 origin jobs-data && git show FETCH_HEAD:index.json > jobs/index.json
+          if git fetch --depth 1 origin h1b-data; then git archive FETCH_HEAD | tar -x -C out; fi
+      - name: Read H1B filings
+        env:
+          JOBS: jobs/index.json
+          OUT: out
+          MINUTES: 85
+        run: node h1b/scrape.mjs
       - name: Publish to the h1b-data branch
         run: |
           cd out
           echo '{"git":{"deploymentEnabled":false}}' > vercel.json
+          rm -rf .git
           git init -q -b h1b-data
           git config user.name "junction-bot"
           git config user.email "junction-bot@users.noreply.github.com"
           git add -A
-          git commit -qm "H1B data $(date -u +%Y-%m-%d)"
+          git commit -qm "H1B data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" h1b-data
