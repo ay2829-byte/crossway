@@ -15,13 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node probe/custom.mjs || true
-      - run: node probe/probe.mjs
+      - run: node probe/wd.mjs
         continue-on-error: true
       - name: Save the results on this branch
         if: always()
         run: |
           git config user.name "junction-bot"
           git config user.email "junction-bot@users.noreply.github.com"
-          git add probe/out.json probe/custom.json
+          git add probe/wd.json
           git commit -qm "Board probe results" && git push -q origin HEAD:ats-probe
