@@ -23,16 +23,17 @@ async function one(name) {
     if (sr && sr.totalFound > 0) hits.push({ ats: "sr", tok: s, n: sr.totalFound, label: sr.content && sr.content[0] && sr.content[0].company && sr.content[0].company.name });
   }));
   // Workday: tenant from the name, common data centers and site names
-  const ten = [...new Set([S[0], S[2]].filter(Boolean))].slice(0, 2), sites = t => [...new Set(["External", "Careers", "External_Careers", "ExternalCareers", "careers", "en-US", `${t}`, `${t}careers`, `${t}_Careers`, `${t}External`, `${t[0].toUpperCase() + t.slice(1)}Careers`, `${t[0].toUpperCase() + t.slice(1)}_Careers`, "Global", "US", "Search", "jobs"])];
+  const ten = [S[0]].filter(Boolean), sites = t => { const T = t[0].toUpperCase() + t.slice(1); return [...new Set(["External", "Careers", "External_Careers", `${T}Careers`, `${T}_Careers`, `${t}`, `${T}External`])] };
   const tries = [];
-  for (const t of ten) for (const wd of ["wd1", "wd5", "wd3", "wd12", "wd103", "wd10"]) for (const site of sites(t)) tries.push([t, wd, site]);
+  for (const t of ten) for (const wd of ["wd1", "wd5", "wd3", "wd12"]) for (const site of sites(t)) tries.push([t, wd, site]);
   const wh = await pool(tries, 12, async ([t, wd, site]) => { const j = await T(`https://${t}.${wd}.myworkdayjobs.com/wday/cxs/${t}/${site}/jobs`, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ appliedFacets: {}, limit: 1, offset: 0, searchText: "" }) }); return j && j.total > 0 ? { ats: "wd", tok: `${t}|${wd}|${site}`, n: j.total } : null });
   // one Workday hit per tenant is enough
   const seenT = new Set(); for (const h of wh) if (h && !seenT.has(h.tok.split("|")[0])) { seenT.add(h.tok.split("|")[0]); hits.push(h) }
   return { name, hits };
 }
 const t0 = Date.now(), res = {};
-const all = await pool(names, 6, async n => { const r = await one(n); console.log(n, JSON.stringify(r.hits.map(h => `${h.ats}:${h.tok}:${h.n}`))); return r });
+const DL = Date.now() + 48 * 60e3; let done = 0;
+const all = await pool(names, 8, async n => { if (Date.now() > DL) return { name: n, hits: [], skipped: 1 }; const r = await one(n); res[n] = r.hits; if (++done % 20 === 0) fs.writeFileSync("probe/out.json", JSON.stringify(res, null, 1)); console.log(n, JSON.stringify(r.hits.map(h => `${h.ats}:${h.tok}:${h.n}`))); return r });
 for (const r of all) res[r.name] = r.hits;
 fs.writeFileSync("probe/out.json", JSON.stringify(res, null, 1));
 console.log("done", Object.values(res).filter(h => h.length).length, "of", names.length, "have a board,", Math.round((Date.now() - t0) / 1000), "s");
