@@ -1,0 +1,24 @@
+name: Find job boards
+on:
+  push:
+    branches: [ats-probe]
+    paths: [probe/**, .github/workflows/probe.yml]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node probe/probe.mjs
+      - name: Save the results on this branch
+        run: |
+          git config user.name "junction-bot"
+          git config user.email "junction-bot@users.noreply.github.com"
+          git add probe/out.json
+          git commit -qm "Board probe results" && git push -q origin HEAD:ats-probe
