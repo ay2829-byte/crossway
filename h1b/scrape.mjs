@@ -12,9 +12,9 @@ const Y = new Date().getUTCFullYear(), YEARS = [Y - 1, Y];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- names ----
-const SUFFIX = new Set("INC INCORPORATED LLC L L C CORP CORPORATION CO COMPANY LTD LIMITED LP LLP PLC PC PLLC USA US U S AMERICA AMERICAS NA N A THE HOLDINGS HOLDING GROUP".split(" "));
-const EXTRA = new Set("TECHNOLOGIES TECHNOLOGY TECH SOFTWARE LABS LAB PLATFORMS PLATFORM INTERACTIVE SERVICES SERVICE SOLUTIONS SYSTEMS FINANCIAL DIGITAL AI NETWORKS INTERNATIONAL GLOBAL COM WEB DEVELOPMENT CENTER OPERATIONS HQ APP APPS DATA ANALYTICS CLOUD MEDIA HEALTH INSURANCE BANK BANKING CAPITAL MARKETS SECURITIES PAYMENTS COMMERCE ENTERPRISES ENTERPRISE CONSULTING".split(" "));
-export const norm = s => String(s || "").toUpperCase().replace(/&/g, " AND ").replace(/\.COM\b/g, " COM").replace(/[^A-Z0-9 ]+/g, " ").split(/\s+/).filter(w => w && !SUFFIX.has(w)).join(" ");
+const SUFFIX = new Set("PBC OPCO INCORPORATED LLC L L C CORP CORPORATION CO COMPANY LTD LIMITED LP LLP PLC PC PLLC USA US U S AMERICA AMERICAS NA N A THE HOLDINGS HOLDING GROUP".split(" "));
+const EXTRA = new Set("TECHNOLOGIES TECHNOLOGY TECH SOFTWARE LABS LAB PLATFORMS PLATFORM INTERACTIVE SERVICES SERVICE SOLUTIONS SYSTEMS FINANCIAL DIGITAL AI NETWORKS INTERNATIONAL GLOBAL COM WEB DEVELOPMENT CENTER OPERATIONS HQ APP APPS DATA ANALYTICS CLOUD MEDIA HEALTH INSURANCE BANK BANKING CAPITAL MARKETS SECURITIES PAYMENTS COMMERCE ENTERPRISES ENTERPRISE CONSULTING NATIONAL ASSOCIATION ADVERTISING RETAIL PUBLIC SECTOR CLIENT WEALTH PAYMENTS SERVICES".split(" "));
+export const norm = s => String(s || "").toUpperCase().replace(/&AMP;/g, "&").replace(/&/g, " AND ").replace(/\.COM\b/g, " COM").replace(/[^A-Z0-9 ]+/g, " ").split(/\s+/).filter(w => w && !SUFFIX.has(w)).join(" ").replace(/( AND)+$/, "");
 export const clean = s => String(s || "").replace(/\(.*?\)/g, " ").replace(/,?\s*(inc|llc|ltd|corp|corporation|co|plc|l\.?l\.?c)\.?$/i, "").replace(/\s+/g, " ").trim();
 const ALIAS = fs.existsSync("h1b/aliases.json") ? JSON.parse(fs.readFileSync("h1b/aliases.json", "utf8")) : {};
 // a filing belongs to the company when its employer name is the company name, maybe plus generic words ("Peloton Interactive")
@@ -58,7 +58,9 @@ for (const r of idx.rows) n[r[0]]++;
 const order = idx.cos.map((c, i) => [c, n[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
 const cacheFile = path.join(OUT, "cache.json");
 const cache = fs.existsSync(cacheFile) ? JSON.parse(fs.readFileSync(cacheFile, "utf8")) : {};
-const todo = order.filter(([c]) => !cache[c] || Date.now() - cache[c].at > STALE || cache[c].v !== 2);
+// also redo companies whose skipped filings would now count, after a name rule changed
+const nowOwns = c => { const al = ALIAS[c] || {}, key = norm(clean(c)); return (cache[c].other || []).some(([n, k]) => k >= 3 && owns(key, n, (al.names || []).map(norm))) };
+const todo = order.filter(([c]) => !cache[c] || Date.now() - cache[c].at > STALE || cache[c].v !== 2 || nowOwns(c));
 console.log(`companies: ${order.length}, cached: ${Object.keys(cache).length}, to fetch: ${todo.length}`);
 let done = 0, errs = 0, statuses = {};
 for (const [co] of todo) {
