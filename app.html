@@ -1893,14 +1893,14 @@ input,select,textarea{border-radius:14px}
 <style id="h1bcss">
 .jbdm.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:640px){.jbdm.five{grid-template-columns:repeat(2,1fr)}.jbdm.five .h1bd{grid-column:1/-1}}
-.hb{--c:var(--m-hi,#15803D);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--c)}
-.hb.po{--c:#B45309}.hb.un{--c:#C2410C}.hb.no{--c:#8A8A96}
-@media (prefers-color-scheme:dark){.hb.po{--c:#FBBF24}.hb.un{--c:#FB923C}.hb.no{--c:#8A8A96}}
-.hb em{font-style:normal;letter-spacing:.02em}
-.hb svg.bars{width:17px;height:13px;flex:none;display:block}.hb svg.bars rect{fill:currentColor;opacity:.22}.hb svg.bars rect.on{opacity:1}
+.hb{--c:var(--m-hi,#15803D);display:inline-flex;align-items:center;gap:5px;font-size:11.5px;white-space:nowrap}
+.hb.li{--c:#0F766E}.hb.po{--c:#B45309}.hb.un{--c:#C2410C}.hb.no{--c:#8A8A96}
+@media (prefers-color-scheme:dark){.hb.li{--c:#2DD4BF}.hb.po{--c:#FBBF24}.hb.un{--c:#FB923C}}
+.hb em{font-style:normal;color:var(--muted,#6E6E7A);font-weight:500}
+.hb b{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:1px 6px;border-radius:6px;font-weight:700;min-width:26px;text-align:center}
 .jbr.hash .tg{grid-column:2/3}
-.jbr .hb.row{grid-column:3;grid-row:3;align-self:end;justify-self:end;margin-bottom:3px}
-.jbdm .h1bd b{display:flex;align-items:center;gap:8px}.jbdm .h1bd .hb em{display:none}.jbdm .h1bd .hb svg.bars{width:19px;height:15px}
+.jbr .hb.row{grid-column:3;grid-row:2;justify-self:end;margin-top:4px}.jbr.hash .tm{grid-column:3;grid-row:3;align-self:end;margin-bottom:4px}
+.jbdm .h1bd b.st{color:var(--m-hi,#15803D)}.jbdm .h1bd b.li{color:#0F766E}.jbdm .h1bd b small{font-size:13px;font-weight:500;margin-left:4px;opacity:.85}
 .jbdm .h1bd b.po{color:#B45309}.jbdm .h1bd b.un{color:#C2410C}.jbdm .h1bd b.no{color:var(--muted,#888)}
 .jbh1b{margin-top:18px}
 .jbh1b h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--muted,#6E6E7A)}
@@ -4828,7 +4828,7 @@ function h1b(j){if(!JB.h1b)return null;if(j._h!==undefined)return j._h;const H=J
   return j._h={s:Math.round(100*(.6*cs+.3*rs+.1*rec)),tot,rn,ro,fy,pay:ro&&ww[ro[0]]}}
 const h1bLab=h=>H1B_LAB.find(x=>h.s>=x[0]);
 const h1bOn=()=>!!(JB.me&&JB.me.sponsor);
-const h1bBars=(h,cls="")=>{const l=h1bLab(h),n={st:4,li:3,po:2,un:1,no:0}[l[2]];return `<span class="hb ${l[2]} ${cls}" title="H1B sponsorship: ${l[1]}"><em>H1B</em><svg class="bars" viewBox="0 0 17 13" aria-hidden="true">${[1,2,3,4].map(k=>`<rect x="${(k-1)*4.5}" y="${13-[4,7,10,13][k-1]}" width="3" height="${[4,7,10,13][k-1]}" rx="1.2" class="${k<=n?"on":""}"/>`).join("")}</svg></span>`};
+const h1bBars=(h,cls="")=>{const l=h1bLab(h);return `<span class="hb ${l[2]} ${cls}" title="H1B sponsorship chance: ${l[1]}"><em>H1B</em><b>${h.s}</b></span>`};
 function h1bCard(j){const h=h1bOn()&&h1b(j);if(!h)return"";const [,lab,cls]=h1bLab(h),H=JB.h1b,yrs=Object.keys(h.fy).sort().reverse();
   const line=h.no?`This posting asks for US citizenship or a security clearance, so it can't sponsor a visa.`:!h.tot?`We found no H1B filings for ${esc(j.co)} in ${H.years.join(" or ")}. Companies with no record rarely sponsor.`:
     `${esc(j.co)} filed <b>${h.tot.toLocaleString()}</b> H1B ${h.tot===1?"application":"applications"} (${yrs.map(y=>`${(h.fy[y]||0).toLocaleString()} in ${y}`).join(", ")}).`+(h.ro?(h.rn?` <b>${h.rn.toLocaleString()}</b> were for ${esc(h.ro[1])} roles${h.pay?`, with a typical filed salary of <b>$${h.pay}k</b>`:""}.`:` None were for ${esc(h.ro[1])} roles, so this one is less certain.`):"");
@@ -5057,7 +5057,7 @@ function jbRow(j,sel){const hh=h1bOn()?h1b(j):null;return `<button class="jbr ${
 function jbDetail(j){if(!j)return `<div class="jbdet empty"><p class="hint">Pick a job to see why it fits.</p></div>`;const w=jbWhy(j),_h1=(()=>{const me=JB.me;if(!me||!me.sponsor||(w.miss&&/stretch/.test(w.miss)))return;const h=h1b(j);if(h&&h.s<30)w.miss=h.no?"Missing: needs US citizenship or clearance":h.tot?`Missing: ${j.co} rarely sponsors this kind of role`:`Missing: no H1B record at ${j.co}`})(),sv=jbSaved().has(j.url),ap=jbApplied().has(j.url),host=(()=>{try{return new URL(j.url).hostname.replace(/^www\./,"")}catch(_){return""}})();
   return `<div class="jbdet">${JB.mobileDetail?`<button class="jbback" data-act="jbback">${svg(JI.back)}Back to jobs</button>`:""}
     <div class="jbdh">${jbLogo(j.co,"big",j.dom)}<div><h2>${esc(j.t)}</h2><small>${esc(j.co)} · ${esc(j.loc||"Location not listed")} · ${jbAgoLong(j.day)}</small></div><button class="jbstar ${sv?"on":""}" data-act="jbsave" data-u="${esc(j.url)}" aria-label="${sv?"Saved":"Save"}" title="${sv?"Saved":"Save"}"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button></div>
-    <div class="jbdm ${h1bOn()&&h1b(j)?"five":""}"><div><span><svg viewBox="0 0 24 24"><path d="M5 20v-5M12 20V10M19 20V4"/></svg>Level</span><b>${JB_LVLN[j.lvl]}</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3 3-5 6-5s5.4 2 6 5M16 5a3 3 0 0 1 0 6M18 14c1.7.6 2.8 2.4 3 5"/></svg>Team</span><b>${JB_FAMN[j.fam]}</b></div><div><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Where</span><b>${j.wp==="remote"?"Remote":j.wp==="hybrid"?"Hybrid":"Onsite"}</b></div><div><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Pay</span><b>${esc(j.pay||"Not listed")}</b></div>${(()=>{const h=h1bOn()&&h1b(j);if(!h)return"";const l=h1bLab(h);return `<div class="h1bd"><span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/></svg>H1B</span><b class="${l[2]}">${h1bBars(h,"tile")}${l[2]==="no"?"None":l[1]}</b></div>`})()}</div>
+    <div class="jbdm ${h1bOn()&&h1b(j)?"five":""}"><div><span><svg viewBox="0 0 24 24"><path d="M5 20v-5M12 20V10M19 20V4"/></svg>Level</span><b>${JB_LVLN[j.lvl]}</b></div><div><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3 3-5 6-5s5.4 2 6 5M16 5a3 3 0 0 1 0 6M18 14c1.7.6 2.8 2.4 3 5"/></svg>Team</span><b>${JB_FAMN[j.fam]}</b></div><div><span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Where</span><b>${j.wp==="remote"?"Remote":j.wp==="hybrid"?"Hybrid":"Onsite"}</b></div><div><span><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Pay</span><b>${esc(j.pay||"Not listed")}</b></div>${(()=>{const h=h1bOn()&&h1b(j);if(!h)return"";const l=h1bLab(h);return `<div class="h1bd"><span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4"/></svg>H1B</span><b class="${l[2]}">${h.s} <small>${l[2]==="no"?"No record":l[1]}</small></b></div>`})()}</div>
     <div class="jbfit"><div class="jbfh"><h4>${j.m>=60?"Why this fits you":"Why it's a stretch"}</h4><span class="jbscore ${jbTone(j.m)}"><b>${j.m}%</b><span>match</span></span></div><ul>${w.good.map(x=>`<li>${esc(x)}</li>`).join("")||`<li>Matches the role and level you set in your profile</li>`}${w.miss?`<li class="miss">${esc(w.miss)}</li>`:""}</ul></div>
     ${h1bCard(j)}
     ${j.sk.length?`<div class="jbsk">${j.sk.slice(0,10).map(s=>`<span class="${JB.me&&(JB.me.skills.has(s)||JB.me.ar[s])?"have":""}">${esc(s)}</span>`).join("")}</div>`:""}
