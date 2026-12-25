@@ -1,0 +1,267 @@
+{
+ "Bank of America": [
+  {
+   "tok": "ghr|wd1|Lateral-US",
+   "n": 1970
+  }
+ ],
+ "Citi": [
+  {
+   "tok": "citi|wd5|2",
+   "n": 2000
+  }
+ ],
+ "BlackRock": [
+  {
+   "tok": "blackrock|wd1|BlackRock_Professional",
+   "n": 253
+  }
+ ],
+ "State Street": [
+  {
+   "tok": "statestreet|wd1|Global",
+   "n": 902
+  }
+ ],
+ "Fidelity": [
+  {
+   "tok": "fmr|wd1|FidelityCareers",
+   "n": 852
+  },
+  {
+   "tok": "fmr|wd1|targeted",
+   "n": 141
+  }
+ ],
+ "Vanguard": [
+  {
+   "tok": "vanguard|wd5|vanguard_external",
+   "n": 338
+  }
+ ],
+ "Northern Trust": [
+  {
+   "tok": "ntrs|wd1|northerntrust",
+   "n": 538
+  }
+ ],
+ "PNC": [
+  {
+   "tok": "pnc|wd5|External",
+   "n": 2000
+  }
+ ],
+ "Truist": [],
+ "US Bancorp": [],
+ "TD": [],
+ "S&P Global": [
+  {
+   "tok": "spgi|wd5|SPGI_Careers",
+   "n": 372
+  }
+ ],
+ "Nasdaq": [],
+ "CME Group": [],
+ "Synchrony": [
+  {
+   "tok": "synchronyfinancial|wd5|careers",
+   "n": 13
+  }
+ ],
+ "Ally Financial": [],
+ "Discover": [],
+ "Barclays": [
+  {
+   "tok": "barclays|wd3|External_Career_Site_Barclays",
+   "n": 401
+  }
+ ],
+ "Deutsche Bank": [],
+ "KKR": [],
+ "Blackstone": [],
+ "Carlyle": [],
+ "Moody's": [],
+ "MSCI": [],
+ "Intercontinental Exchange": [],
+ "Accenture": [
+  {
+   "tok": "accenture|wd103|AccentureCareers",
+   "n": 2000
+  }
+ ],
+ "PwC": [],
+ "Booz Allen": [],
+ "Guidehouse": [],
+ "Broadcom": [],
+ "Micron Technology": [],
+ "Applied Materials": [],
+ "Lam Research": [],
+ "KLA": [],
+ "Analog Devices": [],
+ "Marvell": [],
+ "Autodesk": [],
+ "Electronic Arts": [],
+ "eBay": [],
+ "PayPal": [],
+ "Dell Technologies": [],
+ "HP": [],
+ "Hewlett Packard Enterprise": [],
+ "Zoom": [],
+ "Snap": [],
+ "Expedia": [],
+ "Yahoo": [],
+ "Target": [],
+ "Comcast": [],
+ "Verizon": [
+  {
+   "tok": "verizon|wd12|verizon-careers",
+   "n": 936
+  }
+ ],
+ "T-Mobile": [
+  {
+   "tok": "tmobile|wd1|External",
+   "n": 2000
+  }
+ ],
+ "AT&T": [
+  {
+   "tok": "att|wd1|ATTGeneral",
+   "n": 1127
+  }
+ ],
+ "Disney": [],
+ "Warner Bros. Discovery": [],
+ "NBCUniversal": [],
+ "Nike": [
+  {
+   "tok": "nike|wd1|nke",
+   "n": 554
+  }
+ ],
+ "General Motors": [],
+ "RTX": [],
+ "Chevron": [
+  {
+   "tok": "chevron|wd5|jobs",
+   "n": 124
+  }
+ ],
+ "Merck": [
+  {
+   "tok": "msd|wd5|SearchJobs",
+   "n": 798
+  }
+ ],
+ "Amgen": [
+  {
+   "tok": "amgen|wd1|Careers",
+   "n": 1619
+  }
+ ],
+ "Gilead Sciences": [],
+ "Moderna": [],
+ "Regeneron": [],
+ "CVS Health": [],
+ "Humana": [
+  {
+   "tok": "humana|wd5|Humana_External_Career_Site",
+   "n": 446
+  }
+ ],
+ "Cigna": [],
+ "Elevance Health": [],
+ "Workday": [],
+ "Intel": [],
+ "Adobe": [],
+ "Salesforce": [
+  {
+   "tok": "salesforce|wd12|External_Career_Site",
+   "n": 1162
+  }
+ ],
+ "NVIDIA": [],
+ "Cisco": [],
+ "Mastercard": [],
+ "Capital One": [
+  {
+   "tok": "capitalone|wd12|Capital_One",
+   "n": 1975
+  }
+ ],
+ "Visa": [],
+ "Morgan Stanley": [],
+ "Wells Fargo": [],
+ "State Farm": [],
+ "Allstate": [],
+ "Progressive": [],
+ "Travelers": [],
+ "MetLife": [],
+ "Liberty Mutual": [],
+ "Nationwide": [],
+ "USAA": [],
+ "Delta Air Lines": [],
+ "United Airlines": [],
+ "American Airlines": [],
+ "FedEx": [],
+ "UPS": [],
+ "PepsiCo": [],
+ "Kroger": [],
+ "General Mills": [],
+ "3M": [],
+ "Caterpillar": [],
+ "Deere": [],
+ "Johnson Controls": [],
+ "Lockheed Martin": [],
+ "L3Harris": [],
+ "Leidos": [],
+ "SAIC": [],
+ "GE Aerospace": [],
+ "Honeywell": [],
+ "Siemens": [],
+ "Garmin": [],
+ "Synopsys": [],
+ "Cadence": [],
+ "Medtronic": [],
+ "Stryker": [],
+ "Boston Scientific": [],
+ "Abbott": [],
+ "Thermo Fisher Scientific": [],
+ "Danaher": [],
+ "Illumina": [],
+ "Bristol Myers Squibb": [],
+ "Johnson & Johnson": [],
+ "Eli Lilly": [],
+ "Procter & Gamble": [],
+ "Unilever": [],
+ "Coca-Cola": [],
+ "Marriott International": [],
+ "Starbucks": [],
+ "Best Buy": [],
+ "Lowe's": [],
+ "Home Depot": [],
+ "Costco": [],
+ "Duke Energy": [],
+ "NextEra Energy": [],
+ "ExxonMobil": [],
+ "Intuit": [],
+ "AMD": [],
+ "IBM": [],
+ "Qualcomm": [],
+ "Texas Instruments": [],
+ "Seagate": [],
+ "Western Digital": [],
+ "Juniper Networks": [],
+ "Arista Networks": [],
+ "NetApp": [],
+ "Akamai": [],
+ "Nutanix": [],
+ "_meta": {
+  "ids": 0,
+  "sample": []
+ },
+ "_ms": {
+  "count": 1120,
+  "page": 10
+ }
+}
