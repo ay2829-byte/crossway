@@ -85,7 +85,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .strip p{margin:0;font-size:13.5px;color:rgba(255,255,255,.75);white-space:nowrap}
 .marq{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .marq div{display:flex;gap:44px;width:max-content;animation:marq 48s linear infinite}
-.marq span{font:600 17px/1 var(--disp);letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.marq span{font:600 17px/1.35 var(--disp);letter-spacing:-.02em;color:#fff;white-space:nowrap}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ---------- now ---------- */
@@ -265,6 +265,11 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
 .blip::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22C55E;animation:blip 1.8s ease-out infinite}
 @keyframes blip{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.blip::after{animation:none}}
+.hnav .links{margin-left:0}
+.hbrand{margin:0 0 26px}
+.hbrand .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:10px 16px 10px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px) saturate(170%);backdrop-filter:blur(8px) saturate(170%)}
+.hbrand .wordmark{font-size:20px;color:#fff}
+.wordmark .dot{margin-left:.07em}
 </style>
 </head>
 <body>
@@ -285,7 +290,7 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
 <section class="hero frame" id="top">
   <div class="art" aria-hidden="true"><svg id="heroArt"><use href="#ribbons"/></svg></div>
   <header class="hnav">
-    <div class="brandbox"><a class="brand" href="#top" aria-label="Crossway home"><span class="bars3" aria-hidden="true"><i style="width:19px;background:#4C6BF5"></i><i style="width:12px;background:#F2643D"></i><i style="width:23px;background:#12A38A"></i></span><span class="wordmark">crossway<span class="dot">.</span></span></a></div>
+    
     <nav class="links" aria-label="Sections"><a href="jobs">Jobs</a><a href="#tour">Arena</a><a href="#companies">For companies</a><a href="projects">Projects</a><a href="blog">Blog</a></nav>
     <span class="sp"></span>
     <button class="login" data-auth="signin">Log in</button>
@@ -293,7 +298,7 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
   </header>
   <div class="hgrid">
     <div>
-      <h1>Get hired on proof, not resumes.</h1>
+      <div class="hbrand"><a class="brand" href="#top" aria-label="Crossway home"><span class="bars3" aria-hidden="true"><i style="width:19px;background:#4C6BF5"></i><i style="width:12px;background:#F2643D"></i><i style="width:23px;background:#12A38A"></i></span><span class="wordmark">crossway<span class="dot">.</span></span></a></div><h1>Get hired on proof, not resumes.</h1>
       <p class="lede"><span class="live"><i class="blip" aria-hidden="true"></i>180,000 live roles</span><br>Real work to prove your skills<br>Your 10 best matches every morning</p>
       <div class="acts"><a class="btn solid" href="app?join=seeker">Join free</a><a class="btn ghost" href="app?join=company">I'm hiring</a></div>
       
