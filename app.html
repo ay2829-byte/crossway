@@ -5271,5 +5271,32 @@ html body .topin{background:transparent!important}html body .top{background:tran
 :root:not([data-a]):not([data-b]) .app{background:transparent!important}
 :root[data-theme="dark"] body,:root[data-theme="dark"] .app{background:transparent!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:transparent!important}}
 </style>
-<style>:root:not(#z) .topin{background:transparent!important}:root:not(#z) .top{background:transparent!important;backdrop-filter:blur(14px)}</style></body>
+<style>:root:not(#z) .topin{background:transparent!important}:root:not(#z) .top{background:transparent!important;backdrop-filter:blur(14px)}</style><style id="lp">/* Look of the welcome page: blue halftone bar, Bricolage headings, flat white cards */
+html,html.dark{background:var(--bg)!important}
+:root:not(#z) body header#top.top{margin:10px 10px 0!important;border-radius:18px!important;border:0!important;color:#fff;isolation:isolate;overflow:hidden;
+  background:radial-gradient(120% 140% at 85% 0%,#6F8BFF 0%,rgba(111,139,255,0) 55%),linear-gradient(165deg,#2C42D2 0%,#3F5DEE 48%,#4C6BF5 100%)!important;backdrop-filter:none!important}
+:root:not(#z) body header#top.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.2) 1.1px,transparent 1.7px);background-size:9px 9px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
+:root:not(#z) body header#top.top .lpart{position:absolute;inset:0;z-index:-1;pointer-events:none}:root:not(#z) body header#top.top .lpart svg{position:absolute;right:-40px;top:-60px;width:620px;height:220px}
+:root:not(#z) body header#top.top .demo{background:rgba(255,255,255,.12)!important;color:#fff!important;border:0!important}:root:not(#z) body header#top.top .demo button{color:#fff!important}
+:root:not(#z) body header#top.top .brand{background:#fff;border-radius:12px;padding:8px 13px!important;color:#17181F!important}
+:root:not(#z) body header#top.top .prod{background:rgba(255,255,255,.12)!important;border:0!important}:root:not(#z) body header#top.top .prod span,:root:not(#z) body header#top.top .prod a{color:rgba(255,255,255,.9)!important}:root:not(#z) body header#top.top .prod>span{background:#fff!important;color:#17181F!important}
+:root:not(#z) body header#top.top .tabs2{background:rgba(255,255,255,.12)!important;border:0!important}
+:root:not(#z) body header#top.top .tabs2 button{color:rgba(255,255,255,.88)!important}:root:not(#z) body header#top.top .tabs2 button:hover{color:#fff!important;background:rgba(255,255,255,.1)!important}
+:root:not(#z) body header#top.top .tabs2 button.on{background:#fff!important;color:#17181F!important;box-shadow:none!important}
+:root:not(#z) body header#top.top .hib{color:#fff!important}:root:not(#z) body header#top.top .hib:hover{background:rgba(255,255,255,.14)!important}
+:root:not(#z) body header#top.top .acctbtn .nm{color:#fff!important}:root:not(#z) body header#top.top .ava{color:#17181F!important;background:#fff!important}
+:root:not(#z) body header#top.top .dotn{box-shadow:0 0 0 2px #3F5DEE!important}
+.hello h1,.sech2,.cpage h1,.cpage h2,.jbh h1,.arh h1,h1.pt{font-family:"Bricolage Grotesque","Inter",sans-serif!important;font-weight:460!important;letter-spacing:-.03em!important}
+.hello h1{font-size:44px!important;line-height:1.02!important}
+.drill h3,.drill .dq,.invite h3,.chc h3{font-family:"Bricolage Grotesque","Inter",sans-serif!important;font-weight:500!important;letter-spacing:-.02em!important}
+.invite,.drill,.chc,.scard,.post,.composer,.door,.jbten{background:var(--bg)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:none!important;backdrop-filter:none!important}
+.invite::after,.invite::before,.drill::after,.chc::after,.door::after,.jbten::after,.scard::after{display:none!important}
+.btn{border-radius:12px!important}
+.btn.dark{background:#17181F!important;color:#fff!important}
+html.dark .btn.dark{background:#fff!important;color:#17181F!important}
+</style><script>/* faint ribbons in the top bar, like the welcome page */
+(function(){const art='<div class="lpart" aria-hidden="true"><svg viewBox="0 0 620 220"><defs><pattern id="lpd1" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#E3E9FF"/></pattern><pattern id="lpd2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#FF7A50"/></pattern><pattern id="lpd3" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#2BC2A2"/></pattern></defs><path d="M40 260 C 200 200, 300 120, 420 100 S 560 40, 700 10" stroke="url(#lpd1)" stroke-width="46" fill="none" opacity=".7"/><path d="M180 270 C 320 190, 420 150, 520 150 S 640 160, 720 190" stroke="url(#lpd2)" stroke-width="34" fill="none" opacity=".75"/><path d="M380 -40 C 430 40, 470 100, 540 120 S 650 170, 700 240" stroke="url(#lpd3)" stroke-width="40" fill="none" opacity=".8"/></svg></div>';
+function add(){const t=document.getElementById("top");if(t&&!t.querySelector(".lpart"))t.insertAdjacentHTML("afterbegin",art)}
+new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true});add()})();</script>
+</body>
 </html>
