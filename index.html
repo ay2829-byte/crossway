@@ -17,11 +17,11 @@ if(/[?&]home\b/.test(q))return;for(var i=0;i<localStorage.length;i++){var k=loca
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="cw-google.js" defer></script><meta name="cw-after-google" content="app">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap">
 
 <style>
 :root{--ink:#17181F;--ink2:#474956;--muted:#6F7180;--faint:#A7A9B5;--line:#E7E9F0;--mist:#F4F6FB;--blue:#4C6BF5;--deep:#2F47DA;--sky:#DCE3FF;--orange:#F2643D;--teal:#12A38A;
-  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Bricolage Grotesque","Inter",ui-sans-serif,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
+  --sans:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Manrope",ui-sans-serif,system-ui,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;background:#fff}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -29,7 +29,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 .bars3{display:inline-flex;flex-direction:column;gap:3px}.bars3 i{display:block;height:4.5px;border-radius:9px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.wordmark{font:800 23px/1 var(--disp);letter-spacing:-.04em;color:var(--ink)}.wordmark .dot{color:var(--orange)}
+.wordmark{font:800 23px/1 "Bricolage Grotesque","Manrope",sans-serif;letter-spacing:-.04em;color:var(--ink)}.wordmark .dot{color:var(--orange)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background-color .16s,border-color .16s,color .16s,transform .16s var(--ease)}
 .btn:active{transform:scale(.97)}
 .btn.solid{background:#fff;color:var(--ink)}.btn.solid:hover{background:var(--sky)}
@@ -55,7 +55,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .hnav .login{color:#fff;font-weight:600;font-size:14.5px;padding:9px 14px;border-radius:10px}.hnav .login:hover{background:rgba(255,255,255,.1)}
 .hnav .btn{padding:10px 16px;font-size:14.5px}
 .hgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;padding:56px 56px 40px;min-height:640px}
-.hero h1{font:460 clamp(46px,6.4vw,90px)/.98 var(--disp);letter-spacing:-.028em;margin:0;max-width:11ch;text-wrap:balance}
+.hero h1{font:700 clamp(46px,6.4vw,90px)/.98 var(--disp);letter-spacing:-.028em;margin:0;max-width:11ch;text-wrap:balance}
 .hero .lede{font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:rgba(255,255,255,.88);max-width:34em;margin:26px 0 32px}
 .hero .acts{display:flex;gap:10px;flex-wrap:wrap}
 .hero .fine{margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.72)}
@@ -90,7 +90,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 
 /* ---------- now ---------- */
 .now{padding:110px 0 40px;text-align:center}
-.now p{font:400 clamp(28px,3.6vw,50px)/1.14 var(--disp);letter-spacing:-.035em;margin:0 auto;max-width:25ch;color:var(--ink);text-wrap:balance}
+.now p{font:500 clamp(28px,3.6vw,50px)/1.14 var(--disp);letter-spacing:-.035em;margin:0 auto;max-width:25ch;color:var(--ink);text-wrap:balance}
 .now p span{color:var(--faint)}
 .now p b{font-weight:600}
 
@@ -101,7 +101,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .tabs button{color:rgba(255,255,255,.9);font-size:14.5px;font-weight:500;padding:9px 18px;border-radius:10px;transition:background-color .16s,color .16s}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
 .tabs button:not([aria-selected=true]):hover{background:rgba(255,255,255,.12)}
-.tcopy h2{font:500 clamp(36px,4.4vw,58px)/1 var(--disp);letter-spacing:-.04em;margin:34px 0 18px;text-wrap:balance}
+.tcopy h2{font:700 clamp(36px,4.4vw,58px)/1 var(--disp);letter-spacing:-.04em;margin:34px 0 18px;text-wrap:balance}
 .tcopy>p{font-size:17px;color:var(--ink2);max-width:30em;margin:0}
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:40px}
 .feats div{display:grid;grid-template-columns:22px 1fr;gap:2px 10px}
@@ -140,12 +140,12 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .try{padding:90px 0}
 .tryin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden}
 .tryq{padding:48px}
-.tryq h2{font:500 clamp(32px,3.6vw,48px)/1.02 var(--disp);letter-spacing:-.04em;margin:0 0 10px}
+.tryq h2{font:700 clamp(32px,3.6vw,48px)/1.02 var(--disp);letter-spacing:-.04em;margin:0 0 10px}
 .tryq>p{color:var(--ink2);margin:0 0 26px}
 .fields{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
 .fields button{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:10px;padding:7px 14px;color:var(--ink2)}
 .fields button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.qq{font:500 21px/1.3 var(--disp);letter-spacing:-.02em;margin:0 0 18px}
+.qq{font:600 21px/1.3 var(--disp);letter-spacing:-.02em;margin:0 0 18px}
 .ops{display:grid;gap:9px}
 .op{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:15px;transition:border-color .16s,background-color .16s}
 .op:hover{border-color:var(--ink)}
@@ -161,13 +161,13 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .rank svg{width:84px;height:84px;flex:none;transform:rotate(-90deg)}
 .rank svg circle{fill:none;stroke-width:10}
 .rank svg .arc{stroke:#fff;stroke-linecap:round;stroke-dasharray:251.3;stroke-dashoffset:251.3;transition:stroke-dashoffset 1s var(--ease)}
-.rank b{display:block;font:500 30px/1 var(--disp);letter-spacing:-.03em}.rank span{font-size:14.5px;color:rgba(255,255,255,.8)}
+.rank b{display:block;font:600 30px/1 var(--disp);letter-spacing:-.03em}.rank span{font-size:14.5px;color:rgba(255,255,255,.8)}
 .trya .ui .jr{animation:pin .5s var(--ease) both}
 
 /* ---------- companies ---------- */
 .cos{padding:30px 0 90px}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.cgrid h2{font:500 clamp(34px,4vw,54px)/1.02 var(--disp);letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.cgrid h2{font:700 clamp(34px,4vw,54px)/1.02 var(--disp);letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
 .cgrid p{font-size:17px;color:var(--ink2);margin:0 0 26px;max-width:30em}
 .blind{display:grid;gap:10px;width:min(420px,100%)}
 .bl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:13px 16px;box-shadow:0 20px 50px -24px rgba(6,60,50,.5)}
@@ -178,12 +178,12 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 /* ---------- projects band ---------- */
 .proj{padding:0 0 90px}
 .projin{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--mist);border-radius:24px;padding:30px 36px}
-.projin b{font:500 24px/1.2 var(--disp);letter-spacing:-.025em}.projin p{margin:4px 0 0;color:var(--ink2)}
+.projin b{font:600 24px/1.2 var(--disp);letter-spacing:-.025em}.projin p{margin:4px 0 0;color:var(--ink2)}
 
 /* ---------- faq ---------- */
 .faq{padding:20px 0 80px}
 .faqg{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px}
-.faq h2{font:500 clamp(34px,4vw,54px)/1 var(--disp);letter-spacing:-.04em;margin:0}
+.faq h2{font:700 clamp(34px,4vw,54px)/1 var(--disp);letter-spacing:-.04em;margin:0}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}
@@ -194,19 +194,19 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 /* ---------- blog ---------- */
 .blog{padding:0 0 90px}
 .bh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
-.bh h2{font:500 clamp(30px,3.4vw,44px)/1 var(--disp);letter-spacing:-.04em;margin:0}
+.bh h2{font:700 clamp(30px,3.4vw,44px)/1 var(--disp);letter-spacing:-.04em;margin:0}
 .bg3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .bc{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .bc img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--mist)}
 .bc em{font-style:normal;font-size:13px;font-weight:600;color:var(--blue)}
-.bc b{font:500 20px/1.25 var(--disp);letter-spacing:-.02em}
+.bc b{font:600 20px/1.25 var(--disp);letter-spacing:-.02em}
 .bc:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* ---------- final ---------- */
 .final{margin:0 12px 12px}
 .final .frame{margin:0;min-height:0}
 .finin{position:relative;z-index:2;padding:110px 24px;text-align:center}
-.finin h2{font:500 clamp(40px,5.6vw,80px)/.98 var(--disp);letter-spacing:-.045em;margin:0 auto 18px;max-width:14ch;text-wrap:balance}
+.finin h2{font:700 clamp(40px,5.6vw,80px)/.98 var(--disp);letter-spacing:-.045em;margin:0 auto 18px;max-width:14ch;text-wrap:balance}
 .finin p{color:rgba(255,255,255,.85);font-size:18px;margin:0 0 30px}
 .finin .acts{justify-content:center;display:flex;gap:10px;flex-wrap:wrap}
 footer{padding:28px 0 40px}
@@ -219,7 +219,7 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
 .modal{width:min(440px,100%);background:#fff;border-radius:26px;box-shadow:0 40px 100px rgba(20,20,40,.25);padding:36px 32px 26px;position:relative;animation:rise .3s cubic-bezier(.2,.8,.2,1);color:var(--ink)}
 .modal .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;color:var(--muted);font-size:22px}.modal .x:hover{background:var(--mist);color:var(--ink)}
 .modal .brand{margin-bottom:18px}
-.modal h2{margin:0 0 6px;font:500 30px/1.05 var(--disp);letter-spacing:-.04em}
+.modal h2{margin:0 0 6px;font:700 30px/1.05 var(--disp);letter-spacing:-.04em}
 .modal .sub2{margin:0 0 20px;color:var(--muted);font-size:15px}
 .usecase{display:none}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:13px;font-weight:600;font-size:15px}.gbtn:hover{border-color:var(--ink)}
@@ -260,6 +260,11 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
   .now{padding:72px 0 20px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.live{display:inline-flex;align-items:center;gap:10px;margin-left:-19px}
+.blip{position:relative;width:9px;height:9px;border-radius:50%;background:#22C55E;flex:none;box-shadow:0 0 0 2px rgba(34,197,94,.25)}
+.blip::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22C55E;animation:blip 1.8s ease-out infinite}
+@keyframes blip{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.blip::after{animation:none}}
 </style>
 </head>
 <body>
@@ -289,16 +294,16 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
   <div class="hgrid">
     <div>
       <h1>Get hired on proof, not resumes.</h1>
-      <p class="lede">Over 180,000 live roles from company career pages, real work problems to show what you can do, and your 10 best matches every morning. Free.</p>
+      <p class="lede"><span class="live"><i class="blip" aria-hidden="true"></i>180,000 live roles</span><br>Real work to prove your skills<br>Your 10 best matches every morning</p>
       <div class="acts"><a class="btn solid" href="app?join=seeker">Join free</a><a class="btn ghost" href="app?join=company">I'm hiring</a></div>
-      <p class="fine">Sign up with Google in one click. No resume needed.</p>
+      
     </div>
     <div class="stack" id="stack" aria-label="Example matches"></div>
   </div>
-  <div class="strip"><p>Roles pulled every 4 hours from</p><div class="marq" aria-hidden="true"><div id="marq"></div></div></div>
+  <div class="strip"><p>Roles from</p><div class="marq" aria-hidden="true"><div id="marq"></div></div></div>
 </section>
 
-<section class="now"><div class="wrap"><p><b>180,000 open roles</b> at <b>7,500 companies</b>, <span>refreshed every four hours and ranked by how well you fit.</span></p></div></section>
+<section class="now"><div class="wrap"><p><b>180,000 open roles</b> at <b>7,500 companies</b>, <span>ranked by how well you fit.</span></p></div></section>
 
 <section class="tour" id="tour"><div class="wrap tgrid">
   <div class="tcopy">
@@ -308,32 +313,32 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
       <button role="tab" id="t-ten" aria-selected="false" aria-controls="p-ten" data-t="ten" tabindex="-1">Daily 10</button>
       <button role="tab" id="t-feed" aria-selected="false" aria-controls="p-feed" data-t="feed" tabindex="-1">Feed</button>
     </div>
-    <div class="tpane on" data-p="jobs"><h2>Every role, scored for you</h2><p>Search jobs straight from company career pages, with a match score and the reason each one fits. Apply on the company's own site.</p>
+    <div class="tpane on" data-p="jobs"><h2>Every role, scored for you</h2><p>Roles from company career pages, each with a match score and why it fits.</p>
       <div class="feats">
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg><b>Fresh listings</b><span>Pulled from career pages every four hours</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Why it fits</b><span>Skills, level and pay checked against you</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14"/></svg><b>H1B chances</b><span>Sponsorship history for every company</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v10M6 9l4 4 4-4M4 17h12" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Track it all</b><span>Saved, applied and interviews in one place</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg><b>Fresh listings</b><span>Fresh every few hours</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Why it fits</b><span>Matched on skills, level and pay</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14"/></svg><b>H1B chances</b><span>Sponsorship history per company</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v10M6 9l4 4 4-4M4 17h12" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Track it all</b><span>Saved, applied, interviewing</span></div>
       </div></div>
-    <div class="tpane" data-p="arena"><h2>Prove it on real work</h2><p>Solve problems from real jobs in product, data, engineering, design, marketing and finance. Every solve lands on your profile.</p>
+    <div class="tpane" data-p="arena"><h2>Prove it on real work</h2><p>Real problems from real jobs. Every solve shows on your profile.</p>
       <div class="feats">
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>625 problems</b><span>Graded the moment you submit</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5"/></svg><b>SQL and Python</b><span>A playground with 10 real datasets</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l2 4.2 4.6.6-3.3 3.2.8 4.6L10 13.4 5.9 15.6l.8-4.6L3.4 7.8 8 7.2z" stroke-linejoin="round"/></svg><b>Daily drill</b><span>One real question a day, five minutes</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15V9M10 15V5M16 15v-4" stroke-linecap="round"/></svg><b>See your rank</b><span>How you did against everyone else</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>625 problems</b><span>Graded instantly</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5"/></svg><b>SQL and Python</b><span>10 real datasets to play with</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3l2 4.2 4.6.6-3.3 3.2.8 4.6L10 13.4 5.9 15.6l.8-4.6L3.4 7.8 8 7.2z" stroke-linejoin="round"/></svg><b>Daily drill</b><span>One question a day</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15V9M10 15V5M16 15v-4" stroke-linecap="round"/></svg><b>See your rank</b><span>See how you rank</span></div>
       </div></div>
-    <div class="tpane" data-p="ten"><h2>Your 10 best, every morning</h2><p>Wake up to the ten roles you fit best, each with a short reason. No scrolling through hundreds of listings.</p>
+    <div class="tpane" data-p="ten"><h2>Your 10 best, every morning</h2><p>The ten roles you fit best, each with a reason.</p>
       <div class="feats">
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2" stroke-linecap="round"/></svg><b>Every morning</b><span>A short list waiting when you log in</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Real reasons</b><span>Not keywords, your actual skills and work</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14M10 3v14" stroke-linecap="round"/></svg><b>Gets sharper</b><span>Learns from what you save and skip</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h10v13l-5-3-5 3z" stroke-linejoin="round"/></svg><b>New grad ready</b><span>Intern and entry roles up front</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2" stroke-linecap="round"/></svg><b>Every morning</b><span>Ready when you log in</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5l3.5 3.5L16 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Real reasons</b><span>Based on your work, not keywords</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h14M10 3v14" stroke-linecap="round"/></svg><b>Gets sharper</b><span>Learns from saves and skips</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h10v13l-5-3-5 3z" stroke-linejoin="round"/></svg><b>New grad ready</b><span>Intern and entry roles first</span></div>
       </div></div>
-    <div class="tpane" data-p="feed"><h2>Show your work to people who hire</h2><p>Post case studies and wins, get nods for specific skills, and let companies find you blind, by what you can do.</p>
+    <div class="tpane" data-p="feed"><h2>Show your work to people who hire</h2><p>Post your work, get nods for skills, get found by what you can do.</p>
       <div class="feats">
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h12v8H8l-4 3z" stroke-linejoin="round"/></svg><b>Post real work</b><span>Case studies, dashboards, shipped things</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Skill nods</b><span>Peers vouch for exactly what you're good at</span></div>
-        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="7" r="3"/><path d="M4 17c1-3 3.3-4.5 6-4.5s5 1.5 6 4.5" stroke-linecap="round"/></svg><b>Blind invites</b><span>Names unlock only when a company invites you</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h12v8H8l-4 3z" stroke-linejoin="round"/></svg><b>Post real work</b><span>Case studies, dashboards, launches</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 10l3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Skill nods</b><span>Nods for specific skills</span></div>
+        <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="7" r="3"/><path d="M4 17c1-3 3.3-4.5 6-4.5s5 1.5 6 4.5" stroke-linecap="round"/></svg><b>Blind invites</b><span>Hidden until a company invites you</span></div>
         <div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.5"/></svg><b>Your orbit</b><span>Follow people in your field</span></div>
       </div></div>
   </div>
@@ -373,14 +378,14 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
 <section class="try"><div class="wrap"><div class="tryin">
   <div class="tryq" id="tryq">
     <h2>Try one. It takes ten seconds.</h2>
-    <p>This is what Arena feels like. Pick your field and answer.</p>
+    <p>Pick a field and answer.</p>
     <div class="fields" role="tablist" aria-label="Pick your field"></div>
     <p class="qq"></p>
     <div class="ops"></div>
   </div>
   <div class="trya" id="trya" aria-live="polite">
     <div class="art" aria-hidden="true"><svg><use href="#ribbons"/></svg></div>
-    <p class="wait">Answer and see where you rank, plus roles that fit.</p>
+    <p class="wait">Answer to see where you rank.</p>
     <div class="res">
       <div class="rank"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,.2)"/><circle class="arc" cx="50" cy="50" r="40"/></svg><div><b id="rk"></b><span id="rkn"></span></div></div>
       <div class="ui" id="tryjobs"></div>
@@ -391,7 +396,7 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
 <section class="cos" id="companies"><div class="wrap cgrid">
   <div>
     <h2>Hiring? See your 10 best matches, blind.</h2>
-    <p>Post a role and see the people who fit it best right away, ranked on their work. Names, photos and schools unlock only when you send an invite.</p>
+    <p>Post a role and see who fits best, ranked on their work. Names unlock when you invite.</p>
     <a class="btn ink" href="app?join=company">Post a role free</a>
   </div>
   <div class="panel cool" style="min-height:480px">
@@ -405,7 +410,7 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
   </div>
 </div></section>
 
-<section class="proj"><div class="wrap"><div class="projin"><div><b>Crossway Projects</b><p>A free tracker for your job search, school or team. Boards, owners, due dates, no seat limits.</p></div><a class="btn line" href="projects">Open Projects</a></div></div></section>
+<section class="proj"><div class="wrap"><div class="projin"><div><b>Crossway Projects</b><p>A free tracker for your search, school or team.</p></div><a class="btn line" href="projects">Open Projects</a></div></div></section>
 
 <section class="faq" id="faq"><div class="wrap faqg"><h2>Questions</h2><div>
   <details><summary>Can I search and apply to jobs on Crossway?</summary><p>Yes. Crossway has an open job board with over 180,000 live roles pulled from company career pages every few hours. Search and filter by role, level, location and remote, then apply on the company's own site. You also get your 10 best matches every morning, each with the reason it fits.</p></details>
@@ -424,7 +429,7 @@ footer .sp{flex:1}footer .wordmark{font-size:19px}
 
 <section class="final"><div class="frame">
   <div class="art" aria-hidden="true"><svg><use href="#ribbons"/></svg></div>
-  <div class="finin"><h2>Your next job starts with one solve.</h2><p>Free forever. Set up in under a minute.</p><div class="acts"><a class="btn solid" href="app?join=seeker">Join Crossway free</a><a class="btn ghost" href="jobs">Browse jobs</a></div></div>
+  <div class="finin"><h2>Your next job starts with one solve.</h2><p>Free forever.</p><div class="acts"><a class="btn solid" href="app?join=seeker">Join Crossway free</a><a class="btn ghost" href="jobs">Browse jobs</a></div></div>
 </div></section>
 
 <footer><div class="wrap">

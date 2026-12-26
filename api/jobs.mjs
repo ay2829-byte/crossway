@@ -33,7 +33,7 @@ const FAM = {
 const CSS = `:root{--bg:#fff;--soft:#F7F7F8;--soft2:#F1F1F4;--ink:#1F1F23;--ink2:#46464F;--muted:#72727C;--faint:#A9A9B2;--line:#ECECEF;--line2:#DEDEE3;--orange:#F2643D;--greenT:#0B7A63;--card:#fff;--brand:#3B5BDB}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111114;--soft:#1A1A1F;--soft2:#202027;--ink:#F2F2F5;--ink2:#C9C9D2;--muted:#9A9AA6;--faint:#6E6E78;--line:#26262D;--line2:#33333C;--greenT:#3CC9A8;--card:#16161A}}
 :root[data-theme="dark"]{--bg:#111114;--soft:#1A1A1F;--soft2:#202027;--ink:#F2F2F5;--ink2:#C9C9D2;--muted:#9A9AA6;--faint:#6E6E78;--line:#26262D;--line2:#33333C;--greenT:#3CC9A8;--card:#16161A}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
 .nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px)}.nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}.bars3{display:inline-flex;flex-direction:column;gap:3px}.bars3 i{display:block;height:4.5px;border-radius:9px}
@@ -44,7 +44,7 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding-inline:24px}
 .hero{position:relative;isolation:isolate;padding:36px 0 8px}.lane{position:absolute;height:160px;border-radius:999px;filter:blur(80px);z-index:-1}
 .l1{top:-40px;left:-15vw;width:65vw;background:#4C6BF5;opacity:.16}.l2{top:0;right:-15vw;width:50vw;background:#F2643D;opacity:.11}
 .crumb{font-size:13.5px;color:var(--muted)}.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
-h1{font:700 clamp(28px,3.4vw,40px)/1.1 Inter,sans-serif;letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance}
+h1{font:700 clamp(28px,3.4vw,40px)/1.1 Manrope,sans-serif;letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance}
 .lede{font-size:16px;color:var(--muted);max-width:62ch;line-height:1.55;margin:8px 0 0}
 .facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font-size:14.5px;color:var(--muted)}.facts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.chips a{text-decoration:none;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--card)}.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -74,7 +74,7 @@ const head = (title, desc, canon, ld, robots) => `<!doctype html><html lang="en"
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">${robots ? `<meta name="robots" content="${robots}">` : ""}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Crossway"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${SITE}/logo.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
 ${(ld || []).map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>`).join("")}<style>${CSS}</style></head><body>
 <header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="Crossway home"><span class="bars3" aria-hidden="true"><i style="width:19px;background:#4C6BF5"></i><i style="width:12px;background:#F2643D"></i><i style="width:23px;background:#12A38A"></i></span><span class="wordmark">crossway<span class="dot">.</span></span></a>
 <nav class="links"><a href="/jobs" class="on">Jobs</a><a href="/compare/leetcode-alternative">Arena</a><a href="/blog">Blog</a></nav><span class="sp"></span><a class="btn line" href="/app">Log in</a><a class="btn dark" href="/app?join=seeker">Get my matches</a></div></header>`;
