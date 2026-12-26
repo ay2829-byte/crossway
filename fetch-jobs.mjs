@@ -289,7 +289,7 @@ async function main(){const t0=Date.now();const today=Math.round(t0/864e5);
   // Workday allows few requests per data center, so its boards get their own lane from the start: our listed companies first,
   // then boards found elsewhere that worked lately, at most WD_FOUND of those
   const wdMine=new Set(WD.filter(Boolean).map(t=>"wd:"+t));
-  const wdT=tasks.filter(k=>k.startsWith("wd:")).sort((a,b)=>(wdMine.has(b)-wdMine.has(a))||((cache[b]&&cache[b].d||0)-(cache[a]&&cache[a].d||0))).filter((k,i)=>wdMine.has(k)||i<wdMine.size+ +(process.env.WD_FOUND||250));
+  const wdT=tasks.filter(k=>k.startsWith("wd:")).sort((a,b)=>(wdMine.has(b)-wdMine.has(a))||((cache[b]&&cache[b].d||0)-(cache[a]&&cache[a].d||0))).filter((k,i)=>wdMine.has(k)||i<wdMine.size+ +(process.env.WD_FOUND||40));
   const run=k=>F[k.slice(0,2)](k.slice(3)).then(r=>{if(r&&r.length){ok[k]=r.length;return r}return[]});
   const [res0,resW]=await Promise.all([pool(tasks.filter(k=>!k.startsWith("wd:")),24,run),pool(wdT,6,run)]);const res=[...res0,...resW];
   console.log(`Workday boards tried: ${wdT.length} of ${tasks.filter(k=>k.startsWith("wd:")).length}`);
@@ -306,7 +306,7 @@ async function main(){const t0=Date.now();const today=Math.round(t0/864e5);
    const first=L=>{L.sort((a,b)=>rank(a)-rank(b));const n={};return L.filter(r=>{const k=String(r.co||"");n[k]=(n[k]||0)+1;return n[k]<=(isBrand(r.co)?BRAND_CO:PER_CO)})};
    const read=(r,x)=>{if(!x)return false;r.txt=(r.txt?r.txt+" ":"")+strip(x).slice(0,8000);if(!(minYears(r.txt)>0))r.yp=0;return true};
    const tally={};const note=(k,s)=>{const t=tally[k]=tally[k]||{};t[s]=(t[s]||0)+1};
-   const workdayAll=async()=>{const L=first(raw.filter(r=>r.wdApi&&!r.txt&&need(r)&&["eng","data","product","design"].includes(family(String(r.t||""),r.dept))));const cap=+(process.env.WD_DETAILS||60000);let got=0;
+   const workdayAll=async()=>{const L=first(raw.filter(r=>r.wdApi&&!r.txt&&need(r)&&["eng","data","product","design"].includes(family(String(r.t||""),r.dept))));const cap=+(process.env.WD_DETAILS||400);let got=0;
      await pool(L.slice(0,cap),8,async r=>{const j=await getJSON(r.wdApi,{},15000);const d=j&&j.jobPostingInfo;if(d&&d.jobDescription&&read(r,d.jobDescription))got++;return[]},dl);
      return `Workday ${got} of ${L.length}`};
    // SmartRecruiters: one posting at a time; the ad has description and qualification sections
