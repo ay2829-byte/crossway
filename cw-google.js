@@ -41,14 +41,25 @@
         after();
       }
     });
+    /* lay Google's button over ours and fade it in only once it has drawn, so nothing jumps */
+    var wrap = document.createElement("div");
+    wrap.className = "cwg-wrap"; wrap.style.cssText = "position:relative;width:100%";
+    btn.parentNode.insertBefore(wrap, btn); wrap.appendChild(btn);
     var holder = document.createElement("div");
-    holder.className = "cwg"; holder.style.cssText = "display:flex;justify-content:center;min-height:44px;width:100%";
-    btn.parentNode.insertBefore(holder, btn);
+    holder.className = "cwg"; holder.style.cssText = "position:absolute;inset:0;display:flex;justify-content:center;align-items:center;opacity:0;transition:opacity .18s ease;pointer-events:none";
+    wrap.appendChild(holder);
     var w = Math.max(240, Math.min(400, btn.offsetWidth || 320));
     google.accounts.id.renderButton(holder, { type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with", logo_alignment: "center", width: w });
-    btn.style.display = "none";
+    var shown = false;
+    function show() { if (shown) return; shown = true; holder.style.opacity = "1"; holder.style.pointerEvents = "auto"; setTimeout(function () { btn.style.visibility = "hidden" }, 180) }
+    var f = holder.querySelector("iframe");
+    if (f) f.addEventListener("load", function () { setTimeout(show, 60) });
+    else new MutationObserver(function (m, o) { var fr = holder.querySelector("iframe"); if (fr) { o.disconnect(); fr.addEventListener("load", function () { setTimeout(show, 60) }) } }).observe(holder, { childList: true, subtree: true });
+    setTimeout(function () { if (holder.querySelector("iframe")) show() }, 2500);
   }
   function scan() { document.querySelectorAll(SEL).forEach(function (b) { if (!b.dataset.cwg) mount(b) }) }
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== "loading") scan(); else document.addEventListener("DOMContentLoaded", scan);
+  /* fetch Google's script early so the button is ready when sign in opens */
+  (window.requestIdleCallback || function (f) { setTimeout(f, 1200) })(function () { load().catch(function () {}) });
 })();

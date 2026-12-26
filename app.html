@@ -5396,5 +5396,12 @@ addEventListener("load",setup);setup()})();
 
 
 
-</body>
+<script>/* ?join=seeker|company opens that sign up right away */
+(function(){const r=new URLSearchParams(location.search).get("join");if(r!=="seeker"&&r!=="company")return;
+let n=0;const t=setInterval(()=>{n++;if(n>60){clearInterval(t);return}
+  if(document.querySelector("#top .acctbtn")){clearInterval(t);return}
+  if(!document.querySelector('[data-act="auth"]'))return;clearInterval(t);
+  const b=document.createElement("button");b.hidden=true;b.dataset.act="auth";b.dataset.r=r;b.dataset.v="signup";document.body.appendChild(b);b.click();b.remove();
+  history.replaceState(null,"",location.pathname)},100)})();
+</script></body>
 </html>
