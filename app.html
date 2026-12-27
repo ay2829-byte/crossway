@@ -5279,7 +5279,7 @@ html,html.dark{background:var(--bg)!important}
 :root:not(#z) body header#top.top::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.2) 1.1px,transparent 1.7px);background-size:9px 9px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
 :root:not(#z) body header#top.top .lpart{position:absolute;inset:0;z-index:-1;pointer-events:none}:root:not(#z) body header#top.top .lpart svg{position:absolute;right:-40px;top:-60px;width:620px;height:220px}
 :root:not(#z) body header#top.top .demo{background:rgba(255,255,255,.12)!important;color:#fff!important;border:0!important}:root:not(#z) body header#top.top .demo button{color:#fff!important}
-:root:not(#z) body header#top.top .brand{background:#fff;border-radius:12px;padding:8px 13px!important;color:#17181F!important}
+:root:not(#z) body header#top.top .brand{background:transparent!important;box-shadow:none!important;border:0!important;padding:4px 2px!important;color:#fff!important}:root:not(#z) body header#top.top .brand *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 :root:not(#z) body header#top.top .prod{background:rgba(255,255,255,.12)!important;border:0!important}:root:not(#z) body header#top.top .prod span,:root:not(#z) body header#top.top .prod a{color:rgba(255,255,255,.9)!important}:root:not(#z) body header#top.top .prod>span{background:#fff!important;color:#17181F!important}
 :root:not(#z) body header#top.top .tabs2{background:rgba(255,255,255,.12)!important;border:0!important}
 :root:not(#z) body header#top.top .tabs2 button{color:rgba(255,255,255,.88)!important}:root:not(#z) body header#top.top .tabs2 button:hover{color:#fff!important;background:rgba(255,255,255,.1)!important}
@@ -5309,7 +5309,7 @@ html.dark .btn.dark{background:#fff!important;color:#17181F!important}
 .ob{background:var(--bg)!important}
 .ob .obtop{max-width:none!important;border-radius:18px;padding:12px 14px 12px 12px;color:#fff;isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(110% 140% at 85% 0%,rgba(76,107,245,.45) 0%,rgba(76,107,245,0) 55%),linear-gradient(165deg,#0E1020 0%,#151933 55%,#1C2245 100%)}
 .ob .obtop::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 1.1px,transparent 1.7px);background-size:9px 9px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000);mask-image:linear-gradient(90deg,transparent 30%,#000)}
-.ob .obbrand{background:#fff;color:#17181F;border-radius:12px;padding:8px 13px}
+.ob .obbrand{background:transparent;color:#fff;padding:4px 2px}
 .ob .obsteps{background:rgba(255,255,255,.1)!important}.ob .obsteps button{color:rgba(255,255,255,.85)!important}.ob .obsteps button.on{background:#fff!important;color:#17181F!important}
 .ob .obleft{color:rgba(255,255,255,.8)!important}
 .ob .obh{font-family:"Manrope",sans-serif!important;font-weight:700!important;letter-spacing:-.035em!important}
@@ -5327,6 +5327,12 @@ new MutationObserver(add).observe(document.documentElement,{childList:true,subtr
 :root:not(#z) body header#top.top .menu{color:var(--ink)!important}
 :root:not(#z) body header#top.top .menu :is(a,button,span,div){color:inherit}
 /* liquid glass in the top bar */
+@media (max-width:700px){
+:root:not(#z) body header#top.top .lpart{opacity:.3}
+:root:not(#z) body header#top.top .navlinks .show-sm{display:none!important}
+html:root:not(#z):not(#y) :is(.aqhd,.arti,.jbhd,.hello,.lhero,.cpage>.hd) h1{background:none!important;-webkit-text-fill-color:currentColor!important}
+}
+
 .hello h1{line-height:1.18!important;padding-bottom:.06em;overflow:visible!important}
 :root:not(#z) body header#top.top{--lgb:rgba(255,255,255,.10);--lgl:rgba(255,255,255,.55)}
 :root:not(#z) body header#top.top :is(.prod,.tabs2,.acctbtn,.hib){position:relative;isolation:isolate;
